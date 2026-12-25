@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tilelynx"
+version = "0.3.0"
+description = "TileLynx: inspect runtime values, memory layouts and compiler IR in TileLang kernels"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE", "examples/LICENSE.TileOps"]
+requires-python = ">=3.10"
+
+[project.scripts]
+tilelynx = "tilelynx.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["tilelynx", "tilelynx.*"]
+
+[tool.setuptools.package-data]
+"tilelynx.reporting" = ["templates/*.html", "assets/*.css", "assets/*.js"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+extend-exclude = ["artifacts", "reports", "output", "tmp"]

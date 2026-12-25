@@ -1,0 +1,14 @@
+{
+  "schema": 3,
+  "source": "nonfinite.py",
+  "points": [
+    {"id": "fp16_in", "line": 18, "when": "before", "buffer": "x", "block": [0, 0, 0], "loops": []},
+    {"id": "fp16_out", "line": 18, "when": "after", "buffer": "half", "block": [0, 0, 0], "loops": []},
+    {"id": "bf16_in", "line": 19, "when": "before", "buffer": "x", "block": [0, 0, 0], "loops": []},
+    {"id": "bf16_out", "line": 19, "when": "after", "buffer": "bf", "block": [0, 0, 0], "loops": []},
+    {"id": "widen_in", "line": 20, "when": "before", "buffer": "half", "block": [0, 0, 0], "loops": []},
+    {"id": "widen_out", "line": 20, "when": "after", "buffer": "back", "block": [0, 0, 0], "loops": []},
+    {"id": "multiply_in", "line": 21, "when": "before", "buffer": "back", "block": [0, 0, 0], "loops": []},
+    {"id": "multiply_out", "line": 21, "when": "after", "buffer": "value", "block": [0, 0, 0], "loops": []}
+  ]
+}

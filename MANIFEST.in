@@ -1,0 +1,14 @@
+include .gitattributes .gitignore .github/workflows/ci.yml
+include LICENSE THIRD_PARTY_NOTICES.md CONTRIBUTING.md CHANGELOG.md
+include docs/README.md docs/design.md docs/usage.md docs/ir-provenance.md
+include docs/layout-diagnostics-design.md docs/output-location.md docs/writeback-attribution.md
+include docs/assets/brand/*.svg docs/assets/brand/tilelynx-mark-v1.png
+recursive-include docs/assets/design *.md *.png
+recursive-include examples *.py *.json *.md LICENSE.TileOps
+recursive-include tests *.py *.md
+include docker/Dockerfile docker/.dockerignore docker/run.sh docker/README.md
+global-exclude *.py[cod]
+prune artifacts
+prune reports
+prune output
+prune tmp

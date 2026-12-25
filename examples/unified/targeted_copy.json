@@ -1,0 +1,15 @@
+{
+  "schema": 3,
+  "source": "targeted_copy.py",
+  "points": [
+    {
+      "id": "input",
+      "line": 12,
+      "when": "before",
+      "buffer": "A[0, 0]",
+      "thread": 0,
+      "block": [0, 0, 0],
+      "loops": []
+    }
+  ]
+}

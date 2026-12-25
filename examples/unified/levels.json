@@ -1,0 +1,23 @@
+{
+  "schema": 3,
+  "source": "layout_gemm.py",
+  "points": [
+    {
+      "id": "accum_summary", "line": 25, "when": "after", "buffer": "accum",
+      "level": "summary", "block": [0, 0, 0], "loops": [],
+      "region": [[0, 4, 1], [0, 4, 1]],
+      "collective": {"ready": true}
+    },
+    {
+      "id": "accum_selected", "line": 25, "when": "after", "buffer": "accum",
+      "level": "selected", "block": [0, 0, 0], "loops": [],
+      "region": [[0, 4, 1], [0, 4, 1]],
+      "collective": {"ready": true}
+    },
+    {
+      "id": "accum_full", "line": 25, "when": "after", "buffer": "accum",
+      "level": "full", "block": [0, 0, 0], "loops": [],
+      "collective": {"ready": true}
+    }
+  ]
+}
