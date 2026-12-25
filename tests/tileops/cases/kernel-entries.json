@@ -1,0 +1,462 @@
+{
+  "schema": 1,
+  "tileops_revision": "6ddcb0fa4eca5d422ab175df0fa7a5208f788453",
+  "scope": "Explicit source observation entries; execute the full fixed manifest Op and its reference. Multiple lexical kernel regions are all observed. Capture fidelity covers the declared samples only.",
+  "cases": {
+    "sinusoidalfwd": [
+      {
+        "source": "src/tileops/_kernels/elementwise/sinusoidal.py",
+        "source_sha256": "900a497aac6437f8b55ddb291c2e0c357082f6ee7292fd57847bc716ece40c0e",
+        "function": "main",
+        "function_line": 28,
+        "compiled_function": "main",
+        "point_functions": {
+          "entry0_root0": {
+            "name": "main",
+            "line": 28
+          }
+        },
+        "anchors": {
+          "54": "T.copy(pe, out[br * rows : (br + 1) * rows, bc * width : (bc + 1) * width])"
+        },
+        "points": [
+          {
+            "id": "entry0_root0",
+            "line": 54,
+            "when": "before",
+            "buffer": "pe",
+            "region": [
+              [
+                0,
+                1,
+                1
+              ],
+              [
+                0,
+                1,
+                1
+              ]
+            ],
+            "collective": {
+              "ready": true
+            },
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "entry0_root0": {
+            "parameter_name": "out_handle",
+            "input_name": "out",
+            "dtype": "float16",
+            "phase": "after"
+          }
+        }
+      }
+    ],
+    "clampfwd": [
+      {
+        "source": "src/tileops/_kernels/elementwise/_builders.py",
+        "source_sha256": "d36ae3a6a144d981130b2c0c8c3463973b403a437611bb5e30bcc2125fea53ea",
+        "function": "main",
+        "function_line": 1231,
+        "compiled_function": "main",
+        "point_functions": {
+          "output": {
+            "name": "body",
+            "line": 1204
+          }
+        },
+        "anchors": {
+          "1209": "for c in T.unroll(chunks):"
+        },
+        "points": [
+          {
+            "id": "output",
+            "line": 1209,
+            "when": "after",
+            "buffer": "out[0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "output": {
+            "parameter_name": "out_handle",
+            "input_name": "out",
+            "dtype": "float16",
+            "phase": "after"
+          }
+        }
+      }
+    ],
+    "maskedfillfwd": [
+      {
+        "source": "src/tileops/_kernels/elementwise/_builders.py",
+        "source_sha256": "d36ae3a6a144d981130b2c0c8c3463973b403a437611bb5e30bcc2125fea53ea",
+        "function": "main",
+        "function_line": 1221,
+        "compiled_function": "main",
+        "point_functions": {
+          "output": {
+            "name": "body",
+            "line": 1204
+          }
+        },
+        "anchors": {
+          "1209": "for c in T.unroll(chunks):"
+        },
+        "points": [
+          {
+            "id": "output",
+            "line": 1209,
+            "when": "after",
+            "buffer": "out[0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "output": {
+            "parameter_name": "out_handle",
+            "input_name": "out",
+            "dtype": "uint8",
+            "phase": "after"
+          }
+        }
+      }
+    ],
+    "dsadensefwd": [
+      {
+        "source": "src/tileops/_kernels/attention/dsa/decode_ws.py",
+        "source_sha256": "196baca887b0b3758596a20916e609e1319811b2b4c79fbebf08ce3dac6bf9f0",
+        "function": "split_rows",
+        "function_line": 1287,
+        "compiled_function": "split_rows",
+        "point_functions": {
+          "Q": {
+            "name": "attend",
+            "line": 1274
+          }
+        },
+        "anchors": {
+          "1282": "run(cta, Q, KV, Indices, O, Sinks)"
+        },
+        "points": [
+          {
+            "id": "Q",
+            "line": 1282,
+            "when": "before",
+            "buffer": "Q[0,0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "Q": {
+            "parameter_name": "Q_handle",
+            "input_name": "Q",
+            "dtype": "bfloat16",
+            "phase": "before"
+          }
+        }
+      },
+      {
+        "source": "src/tileops/_kernels/attention/dsa/combine.py",
+        "source_sha256": "15f0b70131882176159fe41ad4f133049aa661502ce93e5e95e354870b0ce614",
+        "function": "combine",
+        "function_line": 37,
+        "compiled_function": "combine",
+        "point_functions": {
+          "Part": {
+            "name": "combine",
+            "line": 37
+          }
+        },
+        "anchors": {
+          "45": "b = t // seq_len"
+        },
+        "points": [
+          {
+            "id": "Part",
+            "line": 45,
+            "when": "before",
+            "buffer": "Part[0,0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "Part": {
+            "parameter_name": "Part_handle",
+            "input_name": "Part",
+            "dtype": "float32",
+            "phase": "before"
+          }
+        }
+      }
+    ],
+    "mladensebwd": [
+      {
+        "source": "src/tileops/_kernels/attention/mla/bwd.py",
+        "source_sha256": "849a07e87e92e02b30bc9e01f7c3b83ecbd3b8582b1d1fe30985a54e56617a09",
+        "function": "_delta_main",
+        "function_line": 70,
+        "compiled_function": "_delta_main",
+        "point_functions": {
+          "o": {
+            "name": "_delta_main",
+            "line": 70
+          }
+        },
+        "anchors": {
+          "77": "row_sums(o, do, delta, h, bx)"
+        },
+        "points": [
+          {
+            "id": "o",
+            "line": 77,
+            "when": "before",
+            "buffer": "o[0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "o": {
+            "parameter_name": "o_handle",
+            "input_name": "o",
+            "dtype": "bfloat16",
+            "phase": "before"
+          }
+        }
+      },
+      {
+        "source": "src/tileops/_kernels/attention/mla/bwd_ws.py",
+        "source_sha256": "62016be833a233c655e4af720a543d0e490eab68d908a8f83ff3eeb007e68ff5",
+        "function": "_bwd_ws_main",
+        "function_line": 523,
+        "compiled_function": "_bwd_ws_main",
+        "point_functions": {
+          "q": {
+            "name": "_bwd_ws_main",
+            "line": 523
+          }
+        },
+        "anchors": {
+          "538": "k_s = T.alloc_shared([2, hn, dim_qk], dtype)"
+        },
+        "points": [
+          {
+            "id": "q",
+            "line": 538,
+            "when": "before",
+            "buffer": "q[0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "q": {
+            "parameter_name": "q_handle",
+            "input_name": "q",
+            "dtype": "bfloat16",
+            "phase": "before"
+          }
+        }
+      },
+      {
+        "source": "src/tileops/_kernels/attention/mla/bwd_ws.py",
+        "source_sha256": "62016be833a233c655e4af720a543d0e490eab68d908a8f83ff3eeb007e68ff5",
+        "function": "_dq_land_main",
+        "function_line": 61,
+        "compiled_function": "_dq_land_main",
+        "point_functions": {
+          "dq_acc": {
+            "name": "_dq_land_main",
+            "line": 61
+          }
+        },
+        "anchors": {
+          "67": "out_s = T.alloc_shared([block_m, dim_qk], dtype)"
+        },
+        "points": [
+          {
+            "id": "dq_acc",
+            "line": 67,
+            "when": "before",
+            "buffer": "dq_acc[0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "dq_acc": {
+            "parameter_name": "dq_acc_handle",
+            "input_name": "dq_acc",
+            "dtype": "float32",
+            "phase": "before"
+          }
+        }
+      }
+    ],
+    "mlavarlenbwd": [
+      {
+        "source": "src/tileops/_kernels/attention/mla/bwd.py",
+        "source_sha256": "849a07e87e92e02b30bc9e01f7c3b83ecbd3b8582b1d1fe30985a54e56617a09",
+        "function": "_delta_main",
+        "function_line": 70,
+        "compiled_function": "_delta_main",
+        "point_functions": {
+          "o": {
+            "name": "_delta_main",
+            "line": 70
+          }
+        },
+        "anchors": {
+          "77": "row_sums(o, do, delta, h, bx)"
+        },
+        "points": [
+          {
+            "id": "o",
+            "line": 77,
+            "when": "before",
+            "buffer": "o[0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "o": {
+            "parameter_name": "o_handle",
+            "input_name": "o",
+            "dtype": "bfloat16",
+            "phase": "before"
+          }
+        }
+      },
+      {
+        "source": "src/tileops/_kernels/attention/mla/bwd_ws.py",
+        "source_sha256": "62016be833a233c655e4af720a543d0e490eab68d908a8f83ff3eeb007e68ff5",
+        "function": "_bwd_ws_main",
+        "function_line": 523,
+        "compiled_function": "_bwd_ws_main",
+        "point_functions": {
+          "q": {
+            "name": "_bwd_ws_main",
+            "line": 523
+          }
+        },
+        "anchors": {
+          "538": "k_s = T.alloc_shared([2, hn, dim_qk], dtype)"
+        },
+        "points": [
+          {
+            "id": "q",
+            "line": 538,
+            "when": "before",
+            "buffer": "q[0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "q": {
+            "parameter_name": "q_handle",
+            "input_name": "q",
+            "dtype": "bfloat16",
+            "phase": "before"
+          }
+        }
+      },
+      {
+        "source": "src/tileops/_kernels/attention/mla/bwd_ws.py",
+        "source_sha256": "62016be833a233c655e4af720a543d0e490eab68d908a8f83ff3eeb007e68ff5",
+        "function": "_dq_land_main",
+        "function_line": 61,
+        "compiled_function": "_dq_land_main",
+        "point_functions": {
+          "dq_acc": {
+            "name": "_dq_land_main",
+            "line": 61
+          }
+        },
+        "anchors": {
+          "67": "out_s = T.alloc_shared([block_m, dim_qk], dtype)"
+        },
+        "points": [
+          {
+            "id": "dq_acc",
+            "line": 67,
+            "when": "before",
+            "buffer": "dq_acc[0,0,0]",
+            "thread": 0,
+            "block": [
+              0,
+              0,
+              0
+            ],
+            "loops": []
+          }
+        ],
+        "bindings": {
+          "dq_acc": {
+            "parameter_name": "dq_acc_handle",
+            "input_name": "dq_acc",
+            "dtype": "float32",
+            "phase": "before"
+          }
+        }
+      }
+    ]
+  }
+}

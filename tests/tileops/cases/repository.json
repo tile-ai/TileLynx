@@ -1,0 +1,4619 @@
+{
+  "schema": 1,
+  "tileops_revision": "6ddcb0fa4eca5d422ab175df0fa7a5208f788453",
+  "seed": 20261118,
+  "selection": "One frozen declared workload per manifest Op; source anchors recorded separately before acceptance.",
+  "cases": [
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "AbsFwdOp",
+      "family": "elementwise",
+      "id": "abs-fp16",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "abs-fp16"
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "AdaLayerNormFwdOp",
+      "family": "norm",
+      "id": "adalayernormfwd",
+      "op_source": "src/tileops/_ops/norm/ada_layer_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/ada_layer_norm.py",
+        "src/tileops/_kernels/norm/layer_norm_held.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/ada_layer_norm.py": "e63878c2eec5ff9f119b8bd2e7e9fafd208999a28952f8d451c9fac2b7a82d44",
+        "src/tileops/_kernels/norm/ada_layer_norm.py": "6218875980315a133732a0f3c98aee619ac53b6abe9dcdf938efc1d2e62e05f0",
+        "src/tileops/_kernels/norm/layer_norm_held.py": "1728ab4f0421d0dd773c6d65d63e64ae74263d4651489890beb3fd1019705bcf"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "AdaLayerNormZeroFwdOp",
+      "family": "norm",
+      "id": "adalayernormzerofwd",
+      "op_source": "src/tileops/_ops/norm/ada_layer_norm_zero.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/ada_layer_norm.py",
+        "src/tileops/_kernels/norm/layer_norm_held.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/ada_layer_norm_zero.py": "a48723d6749315c0d2c92a455abbf9c424194dd70d5d5cf92cc943784f71f4b9",
+        "src/tileops/_kernels/norm/ada_layer_norm.py": "6218875980315a133732a0f3c98aee619ac53b6abe9dcdf938efc1d2e62e05f0",
+        "src/tileops/_kernels/norm/layer_norm_held.py": "1728ab4f0421d0dd773c6d65d63e64ae74263d4651489890beb3fd1019705bcf"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "resnet-gap-unbatched",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "AdaptiveAvgPool2dFwdOp",
+      "family": "pool",
+      "id": "adaptiveavgpool2dfwd",
+      "op_source": "src/tileops/_ops/pool/adaptive_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/adaptive_avg_pool2d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/adaptive_pool.py": "f32d2dfbafaf04ce82bfef0a35cc06e7769a74942e4bcb92e7e412fb4be1238d",
+        "src/tileops/_kernels/pool/adaptive_avg_pool2d.py": "668edabbc890babc4f0a0c4877cb417720acd1e8adac171b647b0273ee61b142"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "global-1x1-unbatched",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "AdaptiveMaxPool2dFwdOp",
+      "family": "pool",
+      "id": "adaptive-maxpool-fp16",
+      "op_source": "src/tileops/_ops/pool/adaptive_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/adaptive_max_pool2d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/adaptive_pool.py": "f32d2dfbafaf04ce82bfef0a35cc06e7769a74942e4bcb92e7e412fb4be1238d",
+        "src/tileops/_kernels/pool/adaptive_max_pool2d.py": "08a31ee2d33177812784068183bb3dd94177998cdea551f518cdd3a296cabd53"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "adaptive-maxpool-fp16"
+    },
+    {
+      "workload": "global-1x1-unbatched",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "AdaptiveMaxPool2dIndicesFwdOp",
+      "family": "pool",
+      "id": "adaptivemaxpool2dindicesfwd",
+      "op_source": "src/tileops/_ops/pool/adaptive_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/adaptive_max_pool2d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/adaptive_pool.py": "f32d2dfbafaf04ce82bfef0a35cc06e7769a74942e4bcb92e7e412fb4be1238d",
+        "src/tileops/_kernels/pool/adaptive_max_pool2d.py": "08a31ee2d33177812784068183bb3dd94177998cdea551f518cdd3a296cabd53"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "AddFwdOp",
+      "family": "elementwise",
+      "id": "add-broadcast-fp16",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "add-broadcast-fp16"
+    },
+    {
+      "workload": "mpt-7b-2k",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "AlibiFwdOp",
+      "family": "elementwise",
+      "id": "alibifwd",
+      "op_source": "src/tileops/_ops/elementwise/alibi.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/alibi.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/alibi.py": "7472085acbb654f9740aca120c8be47cc65ecf695f2d5b770ade3960d7d2d1ff",
+        "src/tileops/_kernels/elementwise/alibi.py": "4f438d1f24e5ad94f5a1b56e46dc1b0a8ca1cf4e4946df47f0e5d695a873149d"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mask-validation-4k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "AllFwdOp",
+      "family": "reduction",
+      "id": "allfwd",
+      "op_source": "src/tileops/_ops/reduction/logical_reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/logical_reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/logical_reduce.py": "5274cf991bf854148614220c0627cd8a9bcb7e4b4db46022584f672c8841ae8a",
+        "src/tileops/_kernels/reduction/logical_reduce.py": "e39ab5064185db5ff4d4044852db8257fb9bcc630c6af7c6432beeafc9029f04"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "AmaxFwdOp",
+      "family": "reduction",
+      "id": "amaxfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "AminFwdOp",
+      "family": "reduction",
+      "id": "aminfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mask-validation-4k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "AnyFwdOp",
+      "family": "reduction",
+      "id": "anyfwd",
+      "op_source": "src/tileops/_ops/reduction/logical_reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/logical_reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/logical_reduce.py": "5274cf991bf854148614220c0627cd8a9bcb7e4b4db46022584f672c8841ae8a",
+        "src/tileops/_kernels/reduction/logical_reduce.py": "e39ab5064185db5ff4d4044852db8257fb9bcc630c6af7c6432beeafc9029f04"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "lm-head",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ArgmaxFwdOp",
+      "family": "reduction",
+      "id": "argmax-split-fp16",
+      "op_source": "src/tileops/_ops/reduction/argreduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/argreduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/argreduce.py": "9d2ae6b5c64775706a92508b477ae0b305aa0ae5fcfe2c58327284d385406289",
+        "src/tileops/_kernels/reduction/argreduce.py": "52bfb069440b519140ffd253a74a71fb8b4f90e3910a108b2f2a385136cdc40d"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "argmax-split-fp16"
+    },
+    {
+      "workload": "lm-head",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ArgminFwdOp",
+      "family": "reduction",
+      "id": "argminfwd",
+      "op_source": "src/tileops/_ops/reduction/argreduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/argreduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/argreduce.py": "9d2ae6b5c64775706a92508b477ae0b305aa0ae5fcfe2c58327284d385406289",
+        "src/tileops/_kernels/reduction/argreduce.py": "52bfb069440b519140ffd253a74a71fb8b4f90e3910a108b2f2a385136cdc40d"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ceil",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "AvgPool1dFwdOp",
+      "family": "pool",
+      "id": "avgpool1dfwd",
+      "op_source": "src/tileops/_ops/pool/avg_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/avg_pool1d.py",
+        "src/tileops/_kernels/pool/avg_pool1d_register.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/avg_pool.py": "01db314a80d72d803099101d13b04683aea22297c31056228e34373d4f43d0e5",
+        "src/tileops/_kernels/pool/avg_pool1d.py": "50460803680c3eb72c9591d4f209feb750349a4233d2786a103cf8ff75d57b67",
+        "src/tileops/_kernels/pool/avg_pool1d_register.py": "297721675795fc6a627a13df1f026b9e6c516e63eaa3e57b01ca81932fe159ec"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "vision-5x5-s2",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "AvgPool2dFwdOp",
+      "family": "pool",
+      "id": "avgpool-padded-fp16",
+      "op_source": "src/tileops/_ops/pool/avg_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/avg_pool2d.py",
+        "src/tileops/_kernels/pool/avg_pool2d_register.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/avg_pool.py": "01db314a80d72d803099101d13b04683aea22297c31056228e34373d4f43d0e5",
+        "src/tileops/_kernels/pool/avg_pool2d.py": "eb719e74e67211ea9522f9b77adf68015b1522fca9c7c37d80db097e18ea912f",
+        "src/tileops/_kernels/pool/avg_pool2d_register.py": "882e786e23d1e8b03b7056d28f3c3f9642601511405cce046955ccf4349a7f40"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "avgpool-padded-fp16"
+    },
+    {
+      "workload": "divisor",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "AvgPool3dFwdOp",
+      "family": "pool",
+      "id": "avgpool3dfwd",
+      "op_source": "src/tileops/_ops/pool/avg_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/avg_pool3d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/avg_pool.py": "01db314a80d72d803099101d13b04683aea22297c31056228e34373d4f43d0e5",
+        "src/tileops/_kernels/pool/avg_pool3d.py": "8d3ecb4ed45a5e0dacb4b6532ac6cfad895a5cf37a3f55f516b58f0854122058"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "square-1k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float8_e4m3fn"
+      },
+      "op": "BMMFP8FwdOp",
+      "family": "gemm",
+      "id": "bmmfp8fwd",
+      "op_source": "src/tileops/_ops/gemm/bmm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/bmm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/bmm.py": "c28ba3108692ee60cb22344bfd89d669b9b6314863c14c06fe4b1f3b62689efa",
+        "src/tileops/_kernels/gemm/bmm.py": "7c7290399c99bdc2dd8e9817d1fee3b071a8f25204b73cf6ad3178d2643de7cb"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "square-128",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "BMMFwdOp",
+      "family": "gemm",
+      "id": "bmmfwd",
+      "op_source": "src/tileops/_ops/gemm/bmm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/bmm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/bmm.py": "c28ba3108692ee60cb22344bfd89d669b9b6314863c14c06fe4b1f3b62689efa",
+        "src/tileops/_kernels/gemm/bmm.py": "7c7290399c99bdc2dd8e9817d1fee3b071a8f25204b73cf6ad3178d2643de7cb"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v4-flash-wo-a-decode",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "BMMW8A16FwdOp",
+      "family": "gemm",
+      "id": "bmmw8a16fwd",
+      "op_source": "src/tileops/_ops/gemm/bmm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/w8a16.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/bmm.py": "c28ba3108692ee60cb22344bfd89d669b9b6314863c14c06fe4b1f3b62689efa",
+        "src/tileops/_kernels/gemm/w8a16.py": "5d6e3f2bfa23b3973c71998e76dee4b8cdddd835a701645330d31e349cb97378"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "resnet-fc",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "BatchNormBwdOp",
+      "family": "norm",
+      "id": "batchnormbwd",
+      "op_source": "src/tileops/_ops/norm/batch_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/batch_norm_bwd.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/batch_norm.py": "1a2d554640aeb3cbcd095f8e0bfad38cf8f69eb0fae6645cc1afa3e871d18cdf",
+        "src/tileops/_kernels/norm/batch_norm_bwd.py": "7fc112a5886ec8d6eae769e3904f99a7c5a1a9a015dac4fd7201fe71009cd915"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "resnet-fc",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "BatchNormFwdOp",
+      "family": "norm",
+      "id": "batchnormfwd",
+      "op_source": "src/tileops/_ops/norm/batch_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/batch_norm_infer.py",
+        "src/tileops/_kernels/norm/batch_norm_train.py",
+        "src/tileops/_kernels/norm/batch_norm_train_split.py",
+        "src/tileops/_kernels/norm/batch_norm_train_wide.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/batch_norm.py": "1a2d554640aeb3cbcd095f8e0bfad38cf8f69eb0fae6645cc1afa3e871d18cdf",
+        "src/tileops/_kernels/norm/batch_norm_infer.py": "3e9174d661fab72840216c9ca5586ccac53cb5c805017f7cf5b664ec43242968",
+        "src/tileops/_kernels/norm/batch_norm_train.py": "6eda3e67dd80477cdcff67c46c9bd6c306976a28aadd4ab082232f5c8e3d48a0",
+        "src/tileops/_kernels/norm/batch_norm_train_split.py": "123b62ece0787a9989b7c6b967cbc4ffc3679ad75370625337f0c35d4fa584c9",
+        "src/tileops/_kernels/norm/batch_norm_train_wide.py": "003202c4245b1cdb24b8d2364716ac1f125db1bdbf02b9832b5f9d21733f7f73"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "BitwiseAndFwdOp",
+      "family": "elementwise",
+      "id": "bitwiseandfwd",
+      "op_source": "src/tileops/_ops/elementwise/bitwise.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/bitwise.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/bitwise.py": "b2495dbcf5f5bf60615b96a2335617e97917aeb09cd282be3c7891d31ccb930a",
+        "src/tileops/_kernels/elementwise/bitwise.py": "733e937bc86579addf34763d153049daea74d875e105b3153390111862f620e2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "int32"
+      },
+      "op": "BitwiseNotFwdOp",
+      "family": "elementwise",
+      "id": "bitwisenotfwd",
+      "op_source": "src/tileops/_ops/elementwise/bitwise.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/bitwise.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/bitwise.py": "b2495dbcf5f5bf60615b96a2335617e97917aeb09cd282be3c7891d31ccb930a",
+        "src/tileops/_kernels/elementwise/bitwise.py": "733e937bc86579addf34763d153049daea74d875e105b3153390111862f620e2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "BitwiseOrFwdOp",
+      "family": "elementwise",
+      "id": "bitwiseorfwd",
+      "op_source": "src/tileops/_ops/elementwise/bitwise.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/bitwise.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/bitwise.py": "b2495dbcf5f5bf60615b96a2335617e97917aeb09cd282be3c7891d31ccb930a",
+        "src/tileops/_kernels/elementwise/bitwise.py": "733e937bc86579addf34763d153049daea74d875e105b3153390111862f620e2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "BitwiseXorFwdOp",
+      "family": "elementwise",
+      "id": "bitwisexorfwd",
+      "op_source": "src/tileops/_ops/elementwise/bitwise.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/bitwise.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/bitwise.py": "b2495dbcf5f5bf60615b96a2335617e97917aeb09cd282be3c7891d31ccb930a",
+        "src/tileops/_kernels/elementwise/bitwise.py": "733e937bc86579addf34763d153049daea74d875e105b3153390111862f620e2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-small-cache",
+      "row_index": 3,
+      "dtype_case": {
+        "W": "bfloat16"
+      },
+      "op": "BlockIndexPrepareFwdOp",
+      "family": "attention",
+      "id": "blockindexpreparefwd",
+      "op_source": "src/tileops/_ops/attention/block_index_prepare.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/block_index_prepare.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/block_index_prepare.py": "c8dc8e6b1eb2ab241ce0a4059feef031a9d2a3f15dfac245d00b8597e7fed152",
+        "src/tileops/_kernels/attention/block_index_prepare.py": "8f5a0cdbd442dc2c0cd110bf254fd3a001fa29b59e5968db14b21b8412362eed"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mamba2-2.7b-pf4k-nost",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16",
+        "Tw": "bfloat16"
+      },
+      "op": "CausalConv1dFwdOp",
+      "family": "mamba",
+      "id": "causalconv1dfwd",
+      "op_source": "src/tileops/_ops/mamba/causal_conv1d.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/mamba/causal_conv1d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/mamba/causal_conv1d.py": "0c50f352c83c7a1b79c013d7697167bcb19ce633c625afad3a27a145127e9907",
+        "src/tileops/_kernels/mamba/causal_conv1d.py": "a94433d9923284453c96ab9af1f3811d34a63983e5ee92237774ebf959b970b1"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mamba2-2.7b-decode-b1",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16",
+        "Tw": "bfloat16"
+      },
+      "op": "CausalConv1dUpdateFwdOp",
+      "family": "mamba",
+      "id": "causalconv1dupdatefwd",
+      "op_source": "src/tileops/_ops/mamba/causal_conv1d.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/mamba/causal_conv1d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/mamba/causal_conv1d.py": "0c50f352c83c7a1b79c013d7697167bcb19ce633c625afad3a27a145127e9907",
+        "src/tileops/_kernels/mamba/causal_conv1d.py": "a94433d9923284453c96ab9af1f3811d34a63983e5ee92237774ebf959b970b1"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "CeilFwdOp",
+      "family": "elementwise",
+      "id": "ceilfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-b16-n4",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "ChainSpeculativeSamplingFwdOp",
+      "family": "sampling",
+      "id": "chainspeculativesamplingfwd",
+      "op_source": "src/tileops/_ops/sampling/chain_speculative_sampling.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sampling/chain_speculative_sampling.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sampling/chain_speculative_sampling.py": "079c664d4b04967cc072ec8a1bf28a56d4912eb27bb3f3b753c4ed6763702d87",
+        "src/tileops/_kernels/sampling/chain_speculative_sampling.py": "6e62bf89bd4adc9e22b6886f008f2675efcbbfeb2fda987403c40c81cb62dcb8"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "cnn-feat-channel-bounds",
+      "row_index": 6,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ClampFwdOp",
+      "family": "elementwise",
+      "id": "clampfwd",
+      "op_source": "src/tileops/_ops/elementwise/clamp.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/clamp.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/clamp.py": "4f2ddd4a2b8e5809fe182e300dcec2dba889bfb16a7b8d3db46bcab2394419ea",
+        "src/tileops/_kernels/elementwise/clamp.py": "3e68daf1de715d0eac9c65005eaa3e8d1eda3682322a74eb7e7e0ceab628af12"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen36-mtp-decode",
+      "row_index": 3,
+      "dtype_case": {
+        "D": [
+          "bfloat16",
+          "bfloat16"
+        ]
+      },
+      "op": "ConcatFwdOp",
+      "family": "indexing",
+      "id": "concatfwd",
+      "op_source": "src/tileops/_ops/indexing/concat.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/indexing/concat.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/indexing/concat.py": "33b08fa442a0ad3c3958b3aeb03b22a55ae22b088f64e477a3efa36cca3656a7",
+        "src/tileops/_kernels/indexing/concat.py": "af0b55552baefe68b83b7cfd8a4e2d4cd22bce404096a78258c41d04c4b0f4dd"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "encodec-deep",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "Conv1dFwdOp",
+      "family": "convolution",
+      "id": "conv1dfwd",
+      "op_source": "src/tileops/_ops/convolution.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/convolution/conv1d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/convolution.py": "b576f1ca6608e64d9a9f6caf9d39b63d785a1bd0dea66349d8209d68f68dc036",
+        "src/tileops/_kernels/convolution/conv1d.py": "9c5cba9cc9513853f88e8b02a08bc036d9624b64e88ee64c0ccdfa3609cd5076"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mbv2-depthwise",
+      "row_index": 13,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "Conv2dFwdOp",
+      "family": "convolution",
+      "id": "conv2dfwd",
+      "op_source": "src/tileops/_ops/convolution.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/convolution/conv2d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/convolution.py": "b576f1ca6608e64d9a9f6caf9d39b63d785a1bd0dea66349d8209d68f68dc036",
+        "src/tileops/_kernels/convolution/conv2d.py": "741027c06aa74bfe769903f512b5a59a5baa907b8a7b1aee59ce6cf673353bc7"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "resnext-grouped",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "Conv3dFwdOp",
+      "family": "convolution",
+      "id": "conv3dfwd",
+      "op_source": "src/tileops/_ops/convolution.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/convolution/conv3d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/convolution.py": "b576f1ca6608e64d9a9f6caf9d39b63d785a1bd0dea66349d8209d68f68dc036",
+        "src/tileops/_kernels/convolution/conv3d.py": "44603a6250a53031525d7989176ca2e96d3e9f3356d19f35e3ed8cb7160ba480"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "CosFwdOp",
+      "family": "elementwise",
+      "id": "cosfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "sparsity-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "CountNonzeroFwdOp",
+      "family": "reduction",
+      "id": "countnonzerofwd",
+      "op_source": "src/tileops/_ops/reduction/logical_reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/logical_reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/logical_reduce.py": "5274cf991bf854148614220c0627cd8a9bcb7e4b4db46022584f672c8841ae8a",
+        "src/tileops/_kernels/reduction/logical_reduce.py": "e39ab5064185db5ff4d4044852db8257fb9bcc630c6af7c6432beeafc9029f04"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "CumprodFwdOp",
+      "family": "reduction",
+      "id": "cumprodfwd",
+      "op_source": "src/tileops/_ops/reduction/cumulative.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/cumulative.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/cumulative.py": "1bb8113593b512a29e2ee014a14d6997cc67a921119f23ffafbf59fb9bd25296",
+        "src/tileops/_kernels/reduction/cumulative.py": "8329d847dae2283b27e1bfb107103f78a5790745872d27bec7f97cbc70d08c3e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "CumsumFwdOp",
+      "family": "reduction",
+      "id": "cumsum-long-bf16",
+      "op_source": "src/tileops/_ops/reduction/cumulative.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/cumulative.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/cumulative.py": "1bb8113593b512a29e2ee014a14d6997cc67a921119f23ffafbf59fb9bd25296",
+        "src/tileops/_kernels/reduction/cumulative.py": "8329d847dae2283b27e1bfb107103f78a5790745872d27bec7f97cbc70d08c3e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "cumsum-long-bf16"
+    },
+    {
+      "workload": "dsv4-flash-csa-decode",
+      "row_index": 20,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "DSADenseFwdOp",
+      "family": "attention",
+      "id": "dsadensefwd",
+      "op_source": "src/tileops/_ops/attention/dsa.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/dsa/decode.py",
+        "src/tileops/_kernels/attention/dsa/decode_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/dsa.py": "aae2c261f46608db6e1e1dedfa06265a23dc5087b562ec09f9827edad192388f",
+        "src/tileops/_kernels/attention/dsa/decode.py": "3167aaae622d6c54c46a5918bfa779906ae5228887de38ed2351323051e942b5",
+        "src/tileops/_kernels/attention/dsa/decode_ws.py": "196baca887b0b3758596a20916e609e1319811b2b4c79fbebf08ce3dac6bf9f0"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-hca-b64",
+      "row_index": 7,
+      "dtype_case": {
+        "KV": "bfloat16"
+      },
+      "op": "DSAPagedFwdOp",
+      "family": "attention",
+      "id": "dsapagedfwd",
+      "op_source": "src/tileops/_ops/attention/dsa.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/dsa/paged.py",
+        "src/tileops/_kernels/attention/dsa/paged_mma.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/dsa.py": "aae2c261f46608db6e1e1dedfa06265a23dc5087b562ec09f9827edad192388f",
+        "src/tileops/_kernels/attention/dsa/paged.py": "807cea53f6c3f880f090a97efd4b18eb2ec11f2bc8b774ecb59b0f07911da13d",
+        "src/tileops/_kernels/attention/dsa/paged_mma.py": "9e00df25f927bb16274ebb843caf0c03fc206e33b409fa703627b2f5bc685ddc"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "deltanet-1.3b-train",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "DeltaNetChunkBwdOp",
+      "family": "linear_attention",
+      "id": "deltanetchunkbwd",
+      "op_source": "src/tileops/_ops/linear_attention/deltanet/chunk.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/deltanet/chunk_bwd.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/deltanet/chunk.py": "ff03eaad903af380fac55ae2fb16ed643c61347fca7c7e7b059adf4f18573660",
+        "src/tileops/_kernels/linear_attention/deltanet/chunk_bwd.py": "ae571ce638d65ec37641c658642cf0b460bbc9cc25b2db713fdf814880230468"
+      },
+      "input_device": "cuda",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "deltanet-1.3b-train",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "DeltaNetChunkFwdOp",
+      "family": "linear_attention",
+      "id": "deltanetchunkfwd",
+      "op_source": "src/tileops/_ops/linear_attention/deltanet/chunk.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/deltanet/chunk_fwd.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/deltanet/chunk.py": "ff03eaad903af380fac55ae2fb16ed643c61347fca7c7e7b059adf4f18573660",
+        "src/tileops/_kernels/linear_attention/deltanet/chunk_fwd.py": "e8380589a1f6e553f584e0acaf82f77ca5da010b5b69f7dca9c0403e06b09a63"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-narrow-b17",
+      "row_index": 13,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "DeltaNetFwdOp",
+      "family": "linear_attention",
+      "id": "deltanetfwd",
+      "op_source": "src/tileops/_ops/linear_attention/deltanet/fwd.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/deltanet/chunk_prefill.py",
+        "src/tileops/_kernels/linear_attention/deltanet/dense_decode.py",
+        "src/tileops/_kernels/linear_attention/deltanet/dense_prefill.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/deltanet/fwd.py": "52cf3a97f0e33eed12832a3009711e8f289a18b8ecd2a8d12942e59a707f7cd4",
+        "src/tileops/_kernels/linear_attention/deltanet/chunk_prefill.py": "b4e99dce2a4b6fc313e2f05752a580f5205f0d5ee7422d9f0d2741998562efbe",
+        "src/tileops/_kernels/linear_attention/deltanet/dense_decode.py": "27ac326c7c9dbb02c4b4e7092046c615b7bf22672b2a5d03f3ac7d966b16a535",
+        "src/tileops/_kernels/linear_attention/deltanet/dense_prefill.py": "530abc16cde5f24f9ddfdf9375eecc5e263d5a41c37784fe2b1265dda6d21403"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "serving-b1-h8",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "DeltaNetRecurrentFwdOp",
+      "family": "linear_attention",
+      "id": "deltanetrecurrentfwd",
+      "op_source": "src/tileops/_ops/linear_attention/deltanet/recurrent.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/deltanet/recurrent.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/deltanet/recurrent.py": "4003e6cbebfa6326d8af3edc71cef6efadf4732cfb9e9f874fe56d3957fcdf8e",
+        "src/tileops/_kernels/linear_attention/deltanet/recurrent.py": "9e620671ce2238b2b0e7357f0eda5fbb83a38b8acaf31fe238ed0286a0379533"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "DivFwdOp",
+      "family": "elementwise",
+      "id": "divfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "hidden-4k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "DropoutFwdOp",
+      "family": "elementwise",
+      "id": "dropoutfwd",
+      "op_source": "src/tileops/_ops/elementwise/dropout.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/dropout.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/dropout.py": "9ff87ad8d31664ccdf43085dc3b50c72066ec09de97f615d8f52c653aee3ce7b",
+        "src/tileops/_kernels/elementwise/dropout.py": "a0ac42241d4fd59de0e83967d21b9efd1200d5dd4f732c735e80e6346458d2a6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mlp-hidden",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ELUFwdOp",
+      "family": "elementwise",
+      "id": "elufwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-tid2eid",
+      "row_index": 7,
+      "dtype_case": {
+        "I": "int64",
+        "T": "int64"
+      },
+      "op": "EmbeddingFwdOp",
+      "family": "indexing",
+      "id": "embeddingfwd",
+      "op_source": "src/tileops/_ops/indexing/embedding.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/indexing/embedding.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/indexing/embedding.py": "f8bd385e934a9a7d62b4b9b867c04eff520e690c4cde4a4a5d85e52bd19e9b9f",
+        "src/tileops/_kernels/indexing/embedding.py": "2625ae6ace26c5738c8699d3f60da190a5d5c6582faa4ae3d1d7096796d3df8f"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "EqFwdOp",
+      "family": "elementwise",
+      "id": "eqfwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ErfFwdOp",
+      "family": "elementwise",
+      "id": "erffwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ExpFwdOp",
+      "family": "elementwise",
+      "id": "expfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "Expm1FwdOp",
+      "family": "elementwise",
+      "id": "expm1fwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "latency-4k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "complex64"
+      },
+      "op": "FFTC2CFwdOp",
+      "family": "fft",
+      "id": "fftc2cfwd",
+      "op_source": "src/tileops/_ops/fft.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/fft/c2c.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/fft.py": "12e5385d3cbba3ed1181d5b2b1df06f2ef1bd680f38cecd3f454772b971b7bb9",
+        "src/tileops/_kernels/fft/c2c.py": "f43fc09306da647ce40ab89038e42c828a6d4af653e23d43168d8f863babe667"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-idx-q-t1",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "FP4QuantPerGroupFwdOp",
+      "family": "quantization",
+      "id": "fp4quantpergroupfwd",
+      "op_source": "src/tileops/_ops/quantization/fp4_quant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/fp4_quant.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/fp4_quant.py": "fd3faa359c2466ce9eaba7d880c58a1d756f945ad16d99a4862f3b12c4411216",
+        "src/tileops/_kernels/quantization/fp4_quant.py": "1fe8528db314f448c75abd29cf354ae6754764ae149c18a38c1e010ddbc43df6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-decode",
+      "row_index": 0,
+      "dtype_case": {
+        "W": "bfloat16"
+      },
+      "op": "FP8LightningIndexQueryFwdOp",
+      "family": "attention",
+      "id": "fp8lightningindexqueryfwd",
+      "op_source": "src/tileops/_ops/attention/fp8_lightning_index_query.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/fp8_lightning_index_query.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/fp8_lightning_index_query.py": "7d967057ece53dd3a5f4710bba09fc86b386238978abc64f596201c548470e5e",
+        "src/tileops/_kernels/attention/fp8_lightning_index_query.py": "24cf86d5882595aa5155d90ae3e66788bafae4a1b678c85a6cee03056e640473"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v32-decode-b1",
+      "row_index": 17,
+      "dtype_case": {
+        "T": "float8_e4m3fn"
+      },
+      "op": "FP8LightningIndexerFwdOp",
+      "family": "attention",
+      "id": "fp8lightningindexerfwd",
+      "op_source": "src/tileops/_ops/attention/fp8_lightning_indexer.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/fp8_lightning_indexer.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/fp8_lightning_indexer.py": "5f1b737862abf25b6993e690d94ceae7d23178c3a26551924f9b2c6eefabd841",
+        "src/tileops/_kernels/attention/fp8_lightning_indexer.py": "3c803c9991bdbc3e1b5dc85b010f2a7d81731ee5fb061a9ddca19f6ce64d0726"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-k",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "FP8QuantPerBlockFwdOp",
+      "family": "quantization",
+      "id": "fp8quantperblockfwd",
+      "op_source": "src/tileops/_ops/quantization/fp8_quant_per_block.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/fp8_quant_per_block.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/fp8_quant_per_block.py": "300ed42073c142ce27370b3752ee617fef0d9e3c7fbffe66b72ae6559f82b77d",
+        "src/tileops/_kernels/quantization/fp8_quant_per_block.py": "a193411a3fe122d1fb834f307d90a95fc10181b052bf44c232a8d78109d80ef8"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-kv-fq-m1",
+      "row_index": 12,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "FP8QuantPerTokenGroupFwdOp",
+      "family": "quantization",
+      "id": "fp8quantpertokengroupfwd",
+      "op_source": "src/tileops/_ops/quantization/fp8_quant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/fp8_quant.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/fp8_quant.py": "e05733c5e2143214ead3cb2ec592e42f3a3b5e147d92d61da4c20735fcb409ff",
+        "src/tileops/_kernels/quantization/fp8_quant.py": "0e8c5b6857a5b339850509df85c9e1976bda72d3b09bb53ef7beb504a624c164"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "FloorDivideFwdOp",
+      "family": "elementwise",
+      "id": "floordividefwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "FloorFwdOp",
+      "family": "elementwise",
+      "id": "floorfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "FusedAddLayerNormFwdOp",
+      "family": "norm",
+      "id": "fusedaddlayernormfwd",
+      "op_source": "src/tileops/_ops/norm/fused_add_layer_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/fused_add_norm.py",
+        "src/tileops/_kernels/norm/layer_norm_held.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/fused_add_layer_norm.py": "db2580b20febf1c210ea15a8ab57e78767ad7eec2650b2951f6e32c7ae0a42e5",
+        "src/tileops/_kernels/norm/fused_add_norm.py": "5a2eda7dce3005f16523f6b10f4e46d0c332d3ca8dfc2d27c48592d1af702d69",
+        "src/tileops/_kernels/norm/layer_norm_held.py": "1728ab4f0421d0dd773c6d65d63e64ae74263d4651489890beb3fd1019705bcf"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "FusedAddRMSNormFwdOp",
+      "family": "norm",
+      "id": "fusedaddrmsnormfwd",
+      "op_source": "src/tileops/_ops/norm/fused_add_rms_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/fused_add_norm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/fused_add_rms_norm.py": "0a554780d57e43c9432f6425581fddc4c4f530c85423e4797e1a7eeada0413a3",
+        "src/tileops/_kernels/norm/fused_add_norm.py": "5a2eda7dce3005f16523f6b10f4e46d0c332d3ca8dfc2d27c48592d1af702d69"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode-b1",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "FusedAddRMSNormPerTokenQuantFwdOp",
+      "family": "norm",
+      "id": "fusedaddrmsnormpertokenquantfwd",
+      "op_source": "src/tileops/_ops/norm/fused_add_rms_norm_per_token_quant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/fused_add_rms_norm_quant.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/fused_add_rms_norm_per_token_quant.py": "9bef36321984767811bb75f6c15f67396bcfeb6a0b56adbc48244777f9f98881",
+        "src/tileops/_kernels/norm/fused_add_rms_norm_quant.py": "b6e6c5d9fd55865a637160114ed28fe13e161ecd67863aedf533268269f5cf99"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-h24-g3",
+      "row_index": 1,
+      "dtype_case": {},
+      "op": "FusedGatedDeltaNetDecodeFwdOp",
+      "family": "sequence_modeling",
+      "id": "fusedgateddeltanetdecodefwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/gated_decode.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/gated_decode.py": "b95cdb05baf5552e5836eb1a5f94c36ba127402ffb5abe2cec8a14662a2df917",
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py": "d8926dc8194db329fac8da8a2aa8dd7b3904397b475ce0a25c43f5283bba137c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "gpt-oss-20b-prefill",
+      "row_index": 6,
+      "dtype_case": {
+        "D": "bfloat16"
+      },
+      "op": "FusedMoEExpertsFwdOp",
+      "family": "moe",
+      "id": "fusedmoeexpertsfwd",
+      "op_source": "src/tileops/_ops/moe/routed_expert/fused_routed_expert.py",
+      "kernel_sources": [],
+      "source_sha256": {
+        "src/tileops/_ops/moe/routed_expert/fused_routed_expert.py": "37a81d7c5e313590ae06a9731623417dcba4f87d6cc64bf0d61dbb8360495b9a"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 3209814016,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "qwen3-30b-decode-b1",
+      "row_index": 6,
+      "dtype_case": {
+        "D": "bfloat16"
+      },
+      "op": "FusedMoEFwdOp",
+      "family": "moe",
+      "id": "fusedmoefwd",
+      "op_source": "src/tileops/_ops/moe/fused_moe.py",
+      "kernel_sources": [],
+      "source_sha256": {
+        "src/tileops/_ops/moe/fused_moe.py": "56d18fa9e7aeba839db30f37e6ea8e68d0034fa23eef0fd5c0b00f38cce2a9f2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 2415936512,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "qwen3-235b-t512",
+      "row_index": 21,
+      "dtype_case": {
+        "D": "bfloat16"
+      },
+      "op": "FusedMoESharedExpertFwdOp",
+      "family": "moe",
+      "id": "fusedmoesharedexpertfwd",
+      "op_source": "src/tileops/_ops/moe/fused_moe_shared_expert.py",
+      "kernel_sources": [],
+      "source_sha256": {
+        "src/tileops/_ops/moe/fused_moe_shared_expert.py": "e0bc92566cac43c16404c74867c4ef5ad57825a20af75cad56e5974bf6fdacb0"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 9680977920,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "qwen3-8b-t64",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16",
+        "C": "bfloat16"
+      },
+      "op": "FusedQKNormRoPEFwdOp",
+      "family": "norm",
+      "id": "fusedqknormropefwd",
+      "op_source": "src/tileops/_ops/norm/fused_qk_norm_rope.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/fused_qk_norm_rope.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/fused_qk_norm_rope.py": "070f351a33e3f2d55a4685b3fc41b236bbf97ac11c8daed621c127ce2c443e68",
+        "src/tileops/_kernels/norm/fused_qk_norm_rope.py": "9ba430569e02c0e60faf032b1b316ae5a27cecf951d6b9492628a2608d5f84a1"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v3-grouped-t1",
+      "row_index": 7,
+      "dtype_case": {
+        "G": "bfloat16"
+      },
+      "op": "FusedTopKFwdOp",
+      "family": "moe",
+      "id": "fusedtopkfwd",
+      "op_source": "src/tileops/_ops/moe/fused_topk.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/fused_topk.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/fused_topk.py": "8ef5ae4b894944cc36f5a48c039e55afaa2a0e63c240f755720a7ab804797928",
+        "src/tileops/_kernels/moe/fused_topk.py": "3b91f7f0f54f43b685bd1f9b9bd6161f2a544dfa81d08b75aecc4cf11af8765c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-beta-l2norm",
+      "row_index": 14,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GDNFwdOp",
+      "family": "linear_attention",
+      "id": "gdnfwd",
+      "op_source": "src/tileops/_ops/linear_attention/gdn.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/gdn/chunk_prefill.py",
+        "src/tileops/_kernels/linear_attention/gdn/decode.py",
+        "src/tileops/_kernels/linear_attention/gdn/prefill.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/gdn.py": "836ce7ce05220017f3529587272c4b72b60152a0ac309cb27d36392810bda86e",
+        "src/tileops/_kernels/linear_attention/gdn/chunk_prefill.py": "85e17a92b846865ae963abfdf923f3b6cd936bc285e32dc0b2c08db0259ea639",
+        "src/tileops/_kernels/linear_attention/gdn/decode.py": "317af544bacd2a908607752af7a81ab3f1e2ba344f48d1dd3304284a0fe8375f",
+        "src/tileops/_kernels/linear_attention/gdn/prefill.py": "72e16d5cd1533b349abc4d677fd102a6ec5577571231f0723c73b0ac67895efe"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-ffn-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GELUAndMulFwdOp",
+      "family": "elementwise",
+      "id": "geluandmulfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-ffn-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GELUFwdOp",
+      "family": "elementwise",
+      "id": "gelu-bf16",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "gelu-bf16"
+    },
+    {
+      "workload": "ds-v3-kv-a-m128-s128",
+      "row_index": 26,
+      "dtype_case": {
+        "T": "float8_e4m3fn"
+      },
+      "op": "GEMMFP8FwdOp",
+      "family": "gemm",
+      "id": "gemmfp8fwd",
+      "op_source": "src/tileops/_ops/gemm/gemm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/fp8.py",
+        "src/tileops/_kernels/gemm/fp8_1d2d.py",
+        "src/tileops/_kernels/gemm/fp8_swap_ab.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/gemm.py": "24091e03ea44f68531be2cfe1eeef28560f3f09d9712b5f6f08e46c0433b42dd",
+        "src/tileops/_kernels/gemm/fp8.py": "210940ce72837d1317010b3e1b0c26ca585ee43eb87e6ebb6b64579e70759865",
+        "src/tileops/_kernels/gemm/fp8_1d2d.py": "320ef345f62339b2a88fa742e8efc687dccf09d589433f58a0689090a8b81b63",
+        "src/tileops/_kernels/gemm/fp8_swap_ab.py": "272953df40603689a6d4dd4e5ea3c31d36ace34aa2703d3f6bcaf573ebfae47b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "square-1k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GEMMFwdOp",
+      "family": "gemm",
+      "id": "gemm-1k-fp16",
+      "op_source": "src/tileops/_ops/gemm/gemm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py",
+        "src/tileops/_kernels/gemm/dense.py",
+        "src/tileops/_kernels/gemm/gated.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/gemm.py": "24091e03ea44f68531be2cfe1eeef28560f3f09d9712b5f6f08e46c0433b42dd",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c",
+        "src/tileops/_kernels/gemm/dense.py": "98712a839670ff4445ba303454f1ebac1cbefd44f4d92b6e2323e92c24f58010",
+        "src/tileops/_kernels/gemm/gated.py": "56ef09ae0f5eadb82460b7d3e6c2634ee5f5f134574337fce10a5996df19db45"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "gemm-1k-fp16"
+    },
+    {
+      "workload": "qwen2.5-7b-qkv-b1",
+      "row_index": 17,
+      "dtype_case": {},
+      "op": "GEMMINT8W8A8FwdOp",
+      "family": "gemm",
+      "id": "gemmint8w8a8fwd",
+      "op_source": "src/tileops/_ops/gemm/gemm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/int8_w8a8.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/gemm.py": "24091e03ea44f68531be2cfe1eeef28560f3f09d9712b5f6f08e46c0433b42dd",
+        "src/tileops/_kernels/gemm/int8_w8a8.py": "a7f0c7d29036d7d89d4b9e6208a589666d32545d58c972d7b8e4442cfa8d02ce"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-qkv-tp8-b1",
+      "row_index": 14,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GEMMW4A16FwdOp",
+      "family": "gemm",
+      "id": "gemmw4a16fwd",
+      "op_source": "src/tileops/_ops/gemm/gemm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/w4a16.py",
+        "src/tileops/_kernels/gemm/w4a16_repack.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/gemm.py": "24091e03ea44f68531be2cfe1eeef28560f3f09d9712b5f6f08e46c0433b42dd",
+        "src/tileops/_kernels/gemm/w4a16.py": "a37ffdd46ad53b5ee7aebe998cb4ab6cdfea6fb50e62d0a64b18f2470b72e43b",
+        "src/tileops/_kernels/gemm/w4a16_repack.py": "ba63b12d95d74a6b87a0f8409a61f835bf0ebed0162048f2301a855386ac64e1"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-r1-up-tp8-b1",
+      "row_index": 20,
+      "dtype_case": {},
+      "op": "GEMMW4A8FwdOp",
+      "family": "gemm",
+      "id": "gemmw4a8fwd",
+      "op_source": "src/tileops/_ops/gemm/gemm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/w4a8_decode.py",
+        "src/tileops/_kernels/gemm/w4a8_prefill.py",
+        "src/tileops/_kernels/gemm/w4a8_repack.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/gemm.py": "24091e03ea44f68531be2cfe1eeef28560f3f09d9712b5f6f08e46c0433b42dd",
+        "src/tileops/_kernels/gemm/w4a8_decode.py": "ee5c43c70c9cdaca0a9e4654b86978c4c69f24cea25996823df8a36b9af7edff",
+        "src/tileops/_kernels/gemm/w4a8_prefill.py": "cc2c7d2bcd4407db1624b7478a1e8b81c2faffa7a7699edfb46c52924629a7e8",
+        "src/tileops/_kernels/gemm/w4a8_repack.py": "b1757c85dd8e66f3bf87923288903c57e866079eab0bdd7e5967581185b08655"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "train-2k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GLAChunkBwdOp",
+      "family": "linear_attention",
+      "id": "glachunkbwd",
+      "op_source": "src/tileops/_ops/linear_attention/gla/chunk.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/gla/chunk_bwd.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/gla/chunk.py": "6e782d219650c7a41340b6ed4bd62b793986fc6c0659d3ca2bfa7396dd870f51",
+        "src/tileops/_kernels/linear_attention/gla/chunk_bwd.py": "3e7b9d0d5041af73a60c7992e757e4128902a48adda8c3baae964dc50cc15229"
+      },
+      "input_device": "cuda",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "train-2k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GLAChunkFwdOp",
+      "family": "linear_attention",
+      "id": "glachunkfwd",
+      "op_source": "src/tileops/_ops/linear_attention/gla/chunk.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/gla/chunk_fwd.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/gla/chunk.py": "6e782d219650c7a41340b6ed4bd62b793986fc6c0659d3ca2bfa7396dd870f51",
+        "src/tileops/_kernels/linear_attention/gla/chunk_fwd.py": "b58021d3ac28d26e9f7b4edef5401f256fe6be3a520aefff6e29d95fff1d86ca"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-b1-d64",
+      "row_index": 7,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GLAFwdOp",
+      "family": "linear_attention",
+      "id": "glafwd",
+      "op_source": "src/tileops/_ops/linear_attention/gla/fwd.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/gla/dense_decode.py",
+        "src/tileops/_kernels/linear_attention/gla/dense_prefill_partitioned.py",
+        "src/tileops/_kernels/linear_attention/gla/dense_prefill_subchunk.py",
+        "src/tileops/_kernels/linear_attention/gla/varlen_prefill.py",
+        "src/tileops/_kernels/linear_attention/gla/varlen_prefill_partitioned.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/gla/fwd.py": "bd98e50248c183fb8012808730707d49aa21a1b350bd0f22fe1d62d7b71ce411",
+        "src/tileops/_kernels/linear_attention/gla/dense_decode.py": "1c993da3b7baacd85f4d4eb957753aafb9d266cbbd87ab718f5f1dd1e7b9e005",
+        "src/tileops/_kernels/linear_attention/gla/dense_prefill_partitioned.py": "34c707e869ab2e85a73b1e27d3610ae380c7470f16151d0dab99c409e368c27a",
+        "src/tileops/_kernels/linear_attention/gla/dense_prefill_subchunk.py": "f7a1abf61dd9f5047d5ac5c96bed0509fca5ebc889a0dd13a246425385e4b62e",
+        "src/tileops/_kernels/linear_attention/gla/varlen_prefill.py": "1d88b333bee15497e3d5a506af1f4174c02b34cd6310784553be75a727bd4f9c",
+        "src/tileops/_kernels/linear_attention/gla/varlen_prefill_partitioned.py": "9f128ce49a953c1f8db14236696e48a89464f9a840baa3c7920a5645de0f93e6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "serving-b1-h8",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GLARecurrentFwdOp",
+      "family": "linear_attention",
+      "id": "glarecurrentfwd",
+      "op_source": "src/tileops/_ops/linear_attention/gla/recurrent.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/gla/recurrent.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/gla/recurrent.py": "64bb3ea4ca254fc1177ca905819a69041194eb26ddf70e0e04e787155aeff53e",
+        "src/tileops/_kernels/linear_attention/gla/recurrent.py": "b486f5b8e6dccfb6af27b973bca34e49b0fb6f498e0e3d0985a3ed9a4d611c4f"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-70b-short",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GQADenseBwdOp",
+      "family": "attention",
+      "id": "gqadensebwd",
+      "op_source": "src/tileops/_ops/attention/gqa/bwd.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/gqa/bwd.py",
+        "src/tileops/_kernels/attention/gqa/bwd_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/gqa/bwd.py": "1f2cd28de83835cb5ea38af909c35c6c64bbff270a30522d9602c4bb058155a3",
+        "src/tileops/_kernels/attention/gqa/bwd.py": "f49dd8c85d7b6a3deac3742b03696d8608c095d121ee60b48ae37011db4c6452",
+        "src/tileops/_kernels/attention/gqa/bwd_ws.py": "766254b3b25ba19cdc73e3752cb187d991058db933879d419c74dc8986de0dc0"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "prefill-scaled",
+      "row_index": 22,
+      "dtype_case": {
+        "T": "float8_e4m3fn"
+      },
+      "op": "GQADenseFwdOp",
+      "family": "attention",
+      "id": "gqadensefwd",
+      "op_source": "src/tileops/_ops/attention/gqa/dense.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/gqa/decode.py",
+        "src/tileops/_kernels/attention/gqa/decode_bs1.py",
+        "src/tileops/_kernels/attention/gqa/decode_fp8.py",
+        "src/tileops/_kernels/attention/gqa/decode_ws.py",
+        "src/tileops/_kernels/attention/gqa/dense.py",
+        "src/tileops/_kernels/attention/gqa/dense_fp8.py",
+        "src/tileops/_kernels/attention/gqa/dense_persistent.py",
+        "src/tileops/_kernels/attention/gqa/dense_prefill.py",
+        "src/tileops/_kernels/attention/gqa/dense_sliding_window.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/gqa/dense.py": "3d3c24f10a2db3a071982365ed74cd18ebbccacbeef7c93d198348e97d3adc1e",
+        "src/tileops/_kernels/attention/gqa/decode.py": "fcd9d31aeabc6918dcc2a896d43bc27395ecea9f4917a05997fe350c57268c52",
+        "src/tileops/_kernels/attention/gqa/decode_bs1.py": "e1d12008f2d8b7a6e15a19639433ee058baff27c3c40881dd62360c168860812",
+        "src/tileops/_kernels/attention/gqa/decode_fp8.py": "46ca2b4c7c930c8a2cb1d47134fdcfa3581b932c13e8d8b277b44f326364b9ea",
+        "src/tileops/_kernels/attention/gqa/decode_ws.py": "d37650f4f851cedafdf1bea0f631e6c8f20d2f363a2fbf7772ec4d8d6590917a",
+        "src/tileops/_kernels/attention/gqa/dense.py": "771bfdc526b69fc1a2e381b2f8e51264c0c4304ee1ccb3c73af4603bbd2ea956",
+        "src/tileops/_kernels/attention/gqa/dense_fp8.py": "cfb4db559224e64c731d60e8bbb8c745813706e1bd9710ddfeff2596228250fb",
+        "src/tileops/_kernels/attention/gqa/dense_persistent.py": "00b120afa9a09d722ca4d08cd76431fb36130c43f00c7cb960c5f3d0a5424c1b",
+        "src/tileops/_kernels/attention/gqa/dense_prefill.py": "3f30d42c5c8e87fe93024f68843d6838c9b47085d8070ce2938f6a88c00387fc",
+        "src/tileops/_kernels/attention/gqa/dense_sliding_window.py": "ccd33aac14c8225a477c9c4ad408b1d546e82e9f748868551ebb138f1915ed44"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-short",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GQADenseWithLSEFwdOp",
+      "family": "attention",
+      "id": "gqadensewithlsefwd",
+      "op_source": "src/tileops/_ops/attention/gqa/dense.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/gqa/decode.py",
+        "src/tileops/_kernels/attention/gqa/decode_bs1.py",
+        "src/tileops/_kernels/attention/gqa/decode_fp8.py",
+        "src/tileops/_kernels/attention/gqa/decode_ws.py",
+        "src/tileops/_kernels/attention/gqa/dense.py",
+        "src/tileops/_kernels/attention/gqa/dense_fp8.py",
+        "src/tileops/_kernels/attention/gqa/dense_persistent.py",
+        "src/tileops/_kernels/attention/gqa/dense_prefill.py",
+        "src/tileops/_kernels/attention/gqa/dense_sliding_window.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/gqa/dense.py": "3d3c24f10a2db3a071982365ed74cd18ebbccacbeef7c93d198348e97d3adc1e",
+        "src/tileops/_kernels/attention/gqa/decode.py": "fcd9d31aeabc6918dcc2a896d43bc27395ecea9f4917a05997fe350c57268c52",
+        "src/tileops/_kernels/attention/gqa/decode_bs1.py": "e1d12008f2d8b7a6e15a19639433ee058baff27c3c40881dd62360c168860812",
+        "src/tileops/_kernels/attention/gqa/decode_fp8.py": "46ca2b4c7c930c8a2cb1d47134fdcfa3581b932c13e8d8b277b44f326364b9ea",
+        "src/tileops/_kernels/attention/gqa/decode_ws.py": "d37650f4f851cedafdf1bea0f631e6c8f20d2f363a2fbf7772ec4d8d6590917a",
+        "src/tileops/_kernels/attention/gqa/dense.py": "771bfdc526b69fc1a2e381b2f8e51264c0c4304ee1ccb3c73af4603bbd2ea956",
+        "src/tileops/_kernels/attention/gqa/dense_fp8.py": "cfb4db559224e64c731d60e8bbb8c745813706e1bd9710ddfeff2596228250fb",
+        "src/tileops/_kernels/attention/gqa/dense_persistent.py": "00b120afa9a09d722ca4d08cd76431fb36130c43f00c7cb960c5f3d0a5424c1b",
+        "src/tileops/_kernels/attention/gqa/dense_prefill.py": "3f30d42c5c8e87fe93024f68843d6838c9b47085d8070ce2938f6a88c00387fc",
+        "src/tileops/_kernels/attention/gqa/dense_sliding_window.py": "ccd33aac14c8225a477c9c4ad408b1d546e82e9f748868551ebb138f1915ed44"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen-fp8kv-ragged-rope",
+      "row_index": 30,
+      "dtype_case": {
+        "T": "bfloat16",
+        "KV": "float8_e4m3fn"
+      },
+      "op": "GQAPagedFwdOp",
+      "family": "attention",
+      "id": "gqapagedfwd",
+      "op_source": "src/tileops/_ops/attention/gqa/paged.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/gqa/paged.py",
+        "src/tileops/_kernels/attention/gqa/paged_decode_bs1.py",
+        "src/tileops/_kernels/attention/gqa/paged_fp8_decode.py",
+        "src/tileops/_kernels/attention/gqa/paged_fp8_ws.py",
+        "src/tileops/_kernels/attention/gqa/paged_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/gqa/paged.py": "388a9c7e791ea28db1e1594c57e3f05ab495cfb125b685a71a5c2960dc720965",
+        "src/tileops/_kernels/attention/gqa/paged.py": "94b7820eaf46d5469f594955708244adffbb6cd69db41acd0049b06b5ac41273",
+        "src/tileops/_kernels/attention/gqa/paged_decode_bs1.py": "bee5c9534fb3dd1367df1b1564348d00767163e4a35bf4a0449d7fe3d56abcc4",
+        "src/tileops/_kernels/attention/gqa/paged_fp8_decode.py": "327bc8207d00f9de3e9f5642592eb35b23471767960b33ac787fc2a12115a2d9",
+        "src/tileops/_kernels/attention/gqa/paged_fp8_ws.py": "91e527763b6f777d8f921238826f483988ba132d02aea7e368407aaa48a5c258",
+        "src/tileops/_kernels/attention/gqa/paged_ws.py": "13403d06995558ea3a81ee43dcc7c24eda1298d733f4fa6b10860d3cc2037b3c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "gpt-oss-sink-mixed",
+      "row_index": 35,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GQAVarlenFwdOp",
+      "family": "attention",
+      "id": "gqavarlenfwd",
+      "op_source": "src/tileops/_ops/attention/gqa/varlen.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/gqa/prefill_varlen.py",
+        "src/tileops/_kernels/attention/gqa/prefill_varlen_ws.py",
+        "src/tileops/_kernels/attention/gqa/sliding_window_varlen.py",
+        "src/tileops/_kernels/attention/gqa/varlen_fp8.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/gqa/varlen.py": "3d7ebeb3195f74784024b3379f548d9eb6baa78b612a978a3974ca6b3c6bcfea",
+        "src/tileops/_kernels/attention/gqa/prefill_varlen.py": "39209371f3e85dd704bd1146910775ccdbd16e23b869da8daeb4c151f537af76",
+        "src/tileops/_kernels/attention/gqa/prefill_varlen_ws.py": "509b650dda8c11e8ae5dfea6f66b56ef56cdfb9ee247b0266a3afb00c5cf7d59",
+        "src/tileops/_kernels/attention/gqa/sliding_window_varlen.py": "6af1098dfc12aeefd2285c0c0b277cee7faf49813a05465b67ee589388205a34",
+        "src/tileops/_kernels/attention/gqa/varlen_fp8.py": "54714859424092a276aac186093417b600114c83c9a96c205284d271a6657290"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "glm-5.3-flash-b64",
+      "row_index": 11,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GatedPoolCompressFwdOp",
+      "family": "attention",
+      "id": "gatedpoolcompressfwd",
+      "op_source": "src/tileops/_ops/attention/gated_pool_compress.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/gated_pool_compress.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/gated_pool_compress.py": "69fdf5a466e23c9341d4624a88c027f75b4b876e542f8364c0db7db7e9242502",
+        "src/tileops/_kernels/attention/gated_pool_compress.py": "c67062853e4ae1993c6bd397de459436fa6bb9139c27718d35f242abddf4eaef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-2048-r192",
+      "row_index": 1,
+      "dtype_case": {},
+      "op": "GatedResidualMixFwdOp",
+      "family": "sequence_modeling",
+      "id": "gatedresidualmixfwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/gated_decode.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/gated_decode.py": "b95cdb05baf5552e5836eb1a5f94c36ba127402ffb5abe2cec8a14662a2df917",
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py": "d8926dc8194db329fac8da8a2aa8dd7b3904397b475ce0a25c43f5283bba137c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-2048-k3072",
+      "row_index": 1,
+      "dtype_case": {},
+      "op": "GatedResidualProjectionFwdOp",
+      "family": "sequence_modeling",
+      "id": "gatedresidualprojectionfwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/gated_decode.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/gated_decode.py": "b95cdb05baf5552e5836eb1a5f94c36ba127402ffb5abe2cec8a14662a2df917",
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py": "d8926dc8194db329fac8da8a2aa8dd7b3904397b475ce0a25c43f5283bba137c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GeFwdOp",
+      "family": "elementwise",
+      "id": "gefwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "tail-spatial",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GroupNormFwdOp",
+      "family": "norm",
+      "id": "groupnormfwd",
+      "op_source": "src/tileops/_ops/norm/group_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/group_norm.py",
+        "src/tileops/_kernels/norm/group_norm_split.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/group_norm.py": "49b51cda69aca50c406a6997298aec2e8a379dee6a70fc865a67924d0b7a9711",
+        "src/tileops/_kernels/norm/group_norm.py": "c717662e04411e040932288d27c8f57d58ef7d77974a9881b870ba185c9b0fb4",
+        "src/tileops/_kernels/norm/group_norm_split.py": "4538e054f8410011c68be92f22ef6d000642870cbc20ce5943331e953ea801c6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3-30b-ep8-empty",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "GroupedGEMMFwdOp",
+      "family": "gemm",
+      "id": "groupedgemmfwd",
+      "op_source": "src/tileops/_ops/gemm/grouped_gemm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/gemm/grouped/general.py",
+        "src/tileops/_kernels/gemm/grouped/persistent.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/gemm/grouped_gemm.py": "2d2fbb2282da2ecdbffee3840b5a3579c94c730876f37ebe765a1273f8b11d5d",
+        "src/tileops/_kernels/gemm/grouped/general.py": "33ce87a3f133855e5981d9031986846dd813c49e8e3a9c4d508267d91669a01c",
+        "src/tileops/_kernels/gemm/grouped/persistent.py": "096244c0614cbca090b44d41cbc96c2114f66d5a834a4daf9a6e6e3f5a3946f0"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "GtFwdOp",
+      "family": "elementwise",
+      "id": "gtfwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "HadamardTransformFwdOp",
+      "family": "transform",
+      "id": "hadamardtransformfwd",
+      "op_source": "src/tileops/_ops/transform/hadamard_transform.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/transform/hadamard_register.py",
+        "src/tileops/_kernels/transform/hadamard_shared.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/transform/hadamard_transform.py": "0a72e97f915392a0642507a2ee4cfb59e4b6aed7675eb7103f24db83b212ced7",
+        "src/tileops/_kernels/transform/hadamard_register.py": "68023d50861dd651b32a78a864cc66774edb40ea3b3689ca52323f884d8c8fb3",
+        "src/tileops/_kernels/transform/hadamard_shared.py": "64e04ab1843d575ed57fe78dc5adb255bcaf88efbffa74e9c63949a735b0320a"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mbv3-se-gate",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "HardsigmoidFwdOp",
+      "family": "elementwise",
+      "id": "hardsigmoidfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mbv3-stage3",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "HardswishFwdOp",
+      "family": "elementwise",
+      "id": "hardswishfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "bounded-hidden",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "HardtanhFwdOp",
+      "family": "elementwise",
+      "id": "hardtanhfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-t1",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "HyperConnectionHeadFwdOp",
+      "family": "sequence_modeling",
+      "id": "hyperconnectionheadfwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/hyper_connection.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/head.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/hyper_connection.py": "9d96867a761d9af36d1ed8ac1de962eaecf77ec7b3ce839c65b488f69549e5c6",
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/head.py": "46d2acb3a72af1e621b05b2b83123243c2490b560a0d72a210da54e728426dde"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-t1",
+      "row_index": 0,
+      "dtype_case": {
+        "M": "float32"
+      },
+      "op": "HyperConnectionPostFwdOp",
+      "family": "sequence_modeling",
+      "id": "hyperconnectionpostfwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/hyper_connection.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/post.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/hyper_connection.py": "9d96867a761d9af36d1ed8ac1de962eaecf77ec7b3ce839c65b488f69549e5c6",
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/post.py": "d8dc0b02fa1f3c91d52047ddde7486e09c8e7474d10fb7b6d5083d29a2d84654"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "glm-5.3-flash-t1",
+      "row_index": 2,
+      "dtype_case": {
+        "M": "bfloat16"
+      },
+      "op": "HyperConnectionPostPreFwdOp",
+      "family": "sequence_modeling",
+      "id": "hyperconnectionpostprefwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/hyper_connection.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/pre.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/hyper_connection.py": "9d96867a761d9af36d1ed8ac1de962eaecf77ec7b3ce839c65b488f69549e5c6",
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/pre.py": "69505a48858e138c3e164dca30aa870313e7ae727b210ff086fe8c236a48072c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-t1",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "HyperConnectionPreFwdOp",
+      "family": "sequence_modeling",
+      "id": "hyperconnectionprefwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/hyper_connection.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/pre.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/hyper_connection.py": "9d96867a761d9af36d1ed8ac1de962eaecf77ec7b3ce839c65b488f69549e5c6",
+        "src/tileops/_kernels/sequence_modeling/hyper_connection/pre.py": "69505a48858e138c3e164dca30aa870313e7ae727b210ff086fe8c236a48072c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-q-proj",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "INT4QuantPerGroupFwdOp",
+      "family": "quantization",
+      "id": "int4quantpergroupfwd",
+      "op_source": "src/tileops/_ops/quantization/int4_quant_per_group.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int4_quant_per_group.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int4_quant_per_group.py": "9c5f3208f2f9fe7f234a098e59246cf486b4d333fe6dc84a97fa12be01d44d89",
+        "src/tileops/_kernels/quantization/int4_quant_per_group.py": "e9f4dd33e3d8962d5717eacae7fc8af572bd88bfb343a266a030b516003dcb9e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-k-few-rows",
+      "row_index": 5,
+      "dtype_case": {},
+      "op": "INT8DequantPerBlockFwdOp",
+      "family": "quantization",
+      "id": "int8dequantperblockfwd",
+      "op_source": "src/tileops/_ops/quantization/int8_dequant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_dequant.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int8_dequant.py": "bf6f9550e2d92c2b0d93dadfcc892d7f089878706d788e19b584a4744182db29",
+        "src/tileops/_kernels/quantization/int8_dequant.py": "d26b868940ff1f140f61ca871fcebf6d9dd50dfa84a59ef996798d6c413ac0b6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-k-few-rows",
+      "row_index": 6,
+      "dtype_case": {},
+      "op": "INT8DequantPerChannelFwdOp",
+      "family": "quantization",
+      "id": "int8dequantperchannelfwd",
+      "op_source": "src/tileops/_ops/quantization/int8_dequant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_dequant.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int8_dequant.py": "bf6f9550e2d92c2b0d93dadfcc892d7f089878706d788e19b584a4744182db29",
+        "src/tileops/_kernels/quantization/int8_dequant.py": "d26b868940ff1f140f61ca871fcebf6d9dd50dfa84a59ef996798d6c413ac0b6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-k-few-rows",
+      "row_index": 6,
+      "dtype_case": {},
+      "op": "INT8DequantPerTensorFwdOp",
+      "family": "quantization",
+      "id": "int8dequantpertensorfwd",
+      "op_source": "src/tileops/_ops/quantization/int8_dequant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_dequant.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int8_dequant.py": "bf6f9550e2d92c2b0d93dadfcc892d7f089878706d788e19b584a4744182db29",
+        "src/tileops/_kernels/quantization/int8_dequant.py": "d26b868940ff1f140f61ca871fcebf6d9dd50dfa84a59ef996798d6c413ac0b6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-k-few-rows",
+      "row_index": 5,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "INT8QuantPerChannelFwdOp",
+      "family": "quantization",
+      "id": "int8quantperchannelfwd",
+      "op_source": "src/tileops/_ops/quantization/int8_quant_per_channel.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_quant_per_channel.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int8_quant_per_channel.py": "6441b0f7931bbfde6e1907aaaedafec3e141bf7d62e22de9c813d2c47933cd42",
+        "src/tileops/_kernels/quantization/int8_quant_per_channel.py": "e27fb6f8a11d5f631f5d6c604c9b9ccf0cb2044ffcca0272f8c7f9e1457432b1"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "gpt-oss-20b-decode",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "INT8QuantPerTensorFwdOp",
+      "family": "quantization",
+      "id": "int8quantpertensorfwd",
+      "op_source": "src/tileops/_ops/quantization/int8_quant_per_tensor.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_quant_per_tensor.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int8_quant_per_tensor.py": "c2de1d8d4a81f21438b01c1d1d79712708857fc0e9d37227bd9faf25dba91b64",
+        "src/tileops/_kernels/quantization/int8_quant_per_tensor.py": "cfa72e170e8b43938b6632d20e6bb9ed6b64c59c4ba7de28812e787f506deb6c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v3-decode-few-tokens",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "INT8QuantPerTokenGroupFwdOp",
+      "family": "quantization",
+      "id": "int8quantpertokengroupfwd",
+      "op_source": "src/tileops/_ops/quantization/int8_quant_per_block.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_quant_per_block.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/int8_quant_per_block.py": "9fcbc7dbc801175215ba4dfc701964e4c7faa0248ce8808788ab3542d7bbcf8d",
+        "src/tileops/_kernels/quantization/int8_quant_per_block.py": "51b0d2235cdd30e3fb829af4041f33c347f7fac72619088f5616ac3163cb2213"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3-235b-t32",
+      "row_index": 3,
+      "dtype_case": {
+        "D": "float16"
+      },
+      "op": "IndexedExpertMLPFwdOp",
+      "family": "moe",
+      "id": "indexedexpertmlpfwd",
+      "op_source": "src/tileops/_ops/moe/routed_expert/indexed_routed_expert.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/indexed_expert_gemm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/routed_expert/indexed_routed_expert.py": "f6c02ef5a44e9604965806365226bf60f68efed4cbefa9a8cd94554ed70a13c4",
+        "src/tileops/_kernels/moe/indexed_expert_gemm.py": "5b394cd29604c39cc57287514273efb73d18eba1e7d0c8d62ed97381799eeaac"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 9664729088,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "tail-spatial",
+      "row_index": 5,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "InstanceNormFwdOp",
+      "family": "norm",
+      "id": "instancenormfwd",
+      "op_source": "src/tileops/_ops/norm/instance_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/batch_norm_infer.py",
+        "src/tileops/_kernels/norm/instance_norm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/instance_norm.py": "b6f6eb3325c89cc3bda3a824f53f2269eecaf9ac734ab47dfdca75c193763ef3",
+        "src/tileops/_kernels/norm/batch_norm_infer.py": "3e9174d661fab72840216c9ca5586ccac53cb5c805017f7cf5b664ec43242968",
+        "src/tileops/_kernels/norm/instance_norm.py": "504351b6fb1b1c3d1ac7e6f4b72e33221c0636374bf385090c69d99350511864"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "IsfiniteFwdOp",
+      "family": "elementwise",
+      "id": "isfinitefwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "IsinfFwdOp",
+      "family": "elementwise",
+      "id": "isinffwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "IsnanFwdOp",
+      "family": "elementwise",
+      "id": "isnanfwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "kda-tp1-decode-b1",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "KDAFwdOp",
+      "family": "linear_attention",
+      "id": "kdafwd",
+      "op_source": "src/tileops/_ops/linear_attention/kda.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/linear_attention/kda/decode.py",
+        "src/tileops/_kernels/linear_attention/kda/prefill.py",
+        "src/tileops/_kernels/linear_attention/kda/prefill_fused.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/linear_attention/kda.py": "153d5a211d57bb9585c91d9a29365cbb36f28ed66540d9fa61d445ae35f677da",
+        "src/tileops/_kernels/linear_attention/kda/decode.py": "58c523b128b4a20246f98c2dcea3e43c8f563ef2b2b823af5a181252cb015635",
+        "src/tileops/_kernels/linear_attention/kda/prefill.py": "3daab8d886461e24d2378b0415d97533e2443e931095c38d867e59aefdd8c1f3",
+        "src/tileops/_kernels/linear_attention/kda/prefill_fused.py": "8069a62097f4f9c7ca15cf28194b772e8542b6f7c3a82d8d1a858c3cef6a9f6f"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "LayerNormFwdOp",
+      "family": "norm",
+      "id": "layernorm-bf16",
+      "op_source": "src/tileops/_ops/norm/layer_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/layer_norm.py",
+        "src/tileops/_kernels/norm/layer_norm_held.py",
+        "src/tileops/_kernels/norm/layer_norm_warp_row.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/layer_norm.py": "28ac8546e38e82d698fef0ce826ca3ac79c9a18655331f52ca3036ba26839e48",
+        "src/tileops/_kernels/norm/layer_norm.py": "3d411137afaf6d8fea2929840e1ecb189df34a984194ef942011433507d5dc36",
+        "src/tileops/_kernels/norm/layer_norm_held.py": "1728ab4f0421d0dd773c6d65d63e64ae74263d4651489890beb3fd1019705bcf",
+        "src/tileops/_kernels/norm/layer_norm_warp_row.py": "da5cfd6136b582378fe6db54bb7f181e94348ef95f20735b797dec77cbd26b88"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "layernorm-bf16"
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LeFwdOp",
+      "family": "elementwise",
+      "id": "lefwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "gan-feat-deep",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LeakyReLUFwdOp",
+      "family": "elementwise",
+      "id": "leakyrelufwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 7,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LerpFwdOp",
+      "family": "elementwise",
+      "id": "lerpfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "Log1pFwdOp",
+      "family": "elementwise",
+      "id": "log1pfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LogFwdOp",
+      "family": "elementwise",
+      "id": "logfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "lm-head",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LogSoftmaxFwdOp",
+      "family": "reduction",
+      "id": "logsoftmaxfwd",
+      "op_source": "src/tileops/_ops/reduction/softmax.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/softmax.py",
+        "src/tileops/_kernels/reduction/softmax_on_chip.py",
+        "src/tileops/_kernels/reduction/softmax_warp_rows.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/softmax.py": "028beecd99550aba3ea19a08d87df660771a31545c52f5eaf829ff62b33a13a4",
+        "src/tileops/_kernels/reduction/softmax.py": "eead1e2eca4a47cfecaa41716259d023eec9803536a0fbb2369f10be68755048",
+        "src/tileops/_kernels/reduction/softmax_on_chip.py": "cf580d62007e427aa1f7fe172a5bf4feaf8e4dc836e832378e6b9380fb5dc649",
+        "src/tileops/_kernels/reduction/softmax_warp_rows.py": "2002fcf4466de2884246562c5abcc31e32264c0a1d729ed71cea0027fa066894"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "lm-head",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LogSumExpFwdOp",
+      "family": "reduction",
+      "id": "logsumexpfwd",
+      "op_source": "src/tileops/_ops/reduction/softmax.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/logsumexp.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/softmax.py": "028beecd99550aba3ea19a08d87df660771a31545c52f5eaf829ff62b33a13a4",
+        "src/tileops/_kernels/reduction/logsumexp.py": "bf475ed7b1bfa7daae49a924391e43966d4056390cffa423083200b91540abdf"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "LogicalAndFwdOp",
+      "family": "elementwise",
+      "id": "logicalandfwd",
+      "op_source": "src/tileops/_ops/elementwise/logical.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/logical.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/logical.py": "6a5060be43ef2c55f666278e16dc953b6243291a7b143c84d65e167dcde9aea0",
+        "src/tileops/_kernels/elementwise/logical.py": "d48ce7c698bd99f4dd51493fcd5b4d34a9aead71b0c3d7b785040e7e233018bd"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "LogicalNotFwdOp",
+      "family": "elementwise",
+      "id": "logicalnotfwd",
+      "op_source": "src/tileops/_ops/elementwise/logical.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/logical.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/logical.py": "6a5060be43ef2c55f666278e16dc953b6243291a7b143c84d65e167dcde9aea0",
+        "src/tileops/_kernels/elementwise/logical.py": "d48ce7c698bd99f4dd51493fcd5b4d34a9aead71b0c3d7b785040e7e233018bd"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "LogicalOrFwdOp",
+      "family": "elementwise",
+      "id": "logicalorfwd",
+      "op_source": "src/tileops/_ops/elementwise/logical.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/logical.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/logical.py": "6a5060be43ef2c55f666278e16dc953b6243291a7b143c84d65e167dcde9aea0",
+        "src/tileops/_kernels/elementwise/logical.py": "d48ce7c698bd99f4dd51493fcd5b4d34a9aead71b0c3d7b785040e7e233018bd"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "phi3-mini-128k-decode",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16",
+        "I": "int64",
+        "O": "int64"
+      },
+      "op": "LongRoPEFwdOp",
+      "family": "rope",
+      "id": "longropefwd",
+      "op_source": "src/tileops/_ops/rope.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/rope_positions.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/rope.py": "4213e7724823dbbddb63c69a02e0c8f410b6b987c00482227805d4c8c73350bd",
+        "src/tileops/_kernels/rope_positions.py": "829c0113817912e8cf9cef72e3f585a49929ca538f4f118288a882776d73880b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "LtFwdOp",
+      "family": "elementwise",
+      "id": "ltfwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "serving-kv512",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MHAPagedFwdOp",
+      "family": "attention",
+      "id": "mhapagedfwd",
+      "op_source": "src/tileops/_ops/attention/mha.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mha/decode_paged.py",
+        "src/tileops/_kernels/attention/mha/decode_paged_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mha.py": "80c8d7e1e491682a0d7b95f1270220b83b5373e04225616c7f5084eac5935dec",
+        "src/tileops/_kernels/attention/mha/decode_paged.py": "009b1cf86b218f08a64d7960cdb5f22c13f25e4bc1fef4eaf7c1c0883dff56db",
+        "src/tileops/_kernels/attention/mha/decode_paged_ws.py": "ac7498792eada199ab2c0759a4e36b05b5613f581d0896d0ac9e37c045d7daf6"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v2-lite-3k",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MLADenseBwdOp",
+      "family": "attention",
+      "id": "mladensebwd",
+      "op_source": "src/tileops/_ops/attention/mla.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mla/bwd.py",
+        "src/tileops/_kernels/attention/mla/bwd_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mla.py": "99d4d81eb552aa800353b27775f1b9a9a4d52760bb68cc5e68251f322a927d8f",
+        "src/tileops/_kernels/attention/mla/bwd.py": "849a07e87e92e02b30bc9e01f7c3b83ecbd3b8582b1d1fe30985a54e56617a09",
+        "src/tileops/_kernels/attention/mla/bwd_ws.py": "62016be833a233c655e4af720a543d0e490eab68d908a8f83ff3eeb007e68ff5"
+      },
+      "input_device": "cuda",
+      "input_budget_bytes": 1008205824,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "mla-tp-b1",
+      "row_index": 10,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MLADenseDecodeFwdOp",
+      "family": "attention",
+      "id": "mladensedecodefwd",
+      "op_source": "src/tileops/_ops/attention/mla.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mla/decode.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mla.py": "99d4d81eb552aa800353b27775f1b9a9a4d52760bb68cc5e68251f322a927d8f",
+        "src/tileops/_kernels/attention/mla/decode.py": "537150debc3480e054a246c829f0842c6a9c4187f5119202fb14e554da060121"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "odd-tokens-neox-fp8",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "float16",
+        "KV": "float8_e4m3fn",
+        "C": "float16"
+      },
+      "op": "MLAKVCacheWriteFwdOp",
+      "family": "attention",
+      "id": "mlakvcachewritefwd",
+      "op_source": "src/tileops/_ops/attention/mla_cache_write.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mla_cache_write.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mla_cache_write.py": "84ea285487099fb23b567eaf72df702a4b91e690b364c982ad9961d6e54c5b38",
+        "src/tileops/_kernels/attention/mla_cache_write.py": "c7957eb3db6d0001ef86346e5c8870f9e6d3646b62bfed0b0487ae164ff55c85"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v3-ragged",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "bfloat16",
+        "KV": "bfloat16"
+      },
+      "op": "MLAPagedFwdOp",
+      "family": "attention",
+      "id": "mlapagedfwd",
+      "op_source": "src/tileops/_ops/attention/mla.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mla/paged.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mla.py": "99d4d81eb552aa800353b27775f1b9a9a4d52760bb68cc5e68251f322a927d8f",
+        "src/tileops/_kernels/attention/mla/paged.py": "e02c08da512277b6eec281390d6c5f2e64a004ef2b4424c0f96702d53fa25178"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "kimi-k2-4x8k",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MLAVarlenBwdOp",
+      "family": "attention",
+      "id": "mlavarlenbwd",
+      "op_source": "src/tileops/_ops/attention/mla.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mla/bwd.py",
+        "src/tileops/_kernels/attention/mla/bwd_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mla.py": "99d4d81eb552aa800353b27775f1b9a9a4d52760bb68cc5e68251f322a927d8f",
+        "src/tileops/_kernels/attention/mla/bwd.py": "849a07e87e92e02b30bc9e01f7c3b83ecbd3b8582b1d1fe30985a54e56617a09",
+        "src/tileops/_kernels/attention/mla/bwd_ws.py": "62016be833a233c655e4af720a543d0e490eab68d908a8f83ff3eeb007e68ff5"
+      },
+      "input_device": "cuda",
+      "input_budget_bytes": 10754195536,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "kimi-k2-4x8k",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MLAVarlenFwdOp",
+      "family": "attention",
+      "id": "mlavarlenfwd",
+      "op_source": "src/tileops/_ops/attention/mla.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/mla/prefill_varlen.py",
+        "src/tileops/_kernels/attention/mla/prefill_varlen_ws.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/mla.py": "99d4d81eb552aa800353b27775f1b9a9a4d52760bb68cc5e68251f322a927d8f",
+        "src/tileops/_kernels/attention/mla/prefill_varlen.py": "0f6e41a5e3e9338303e72d5386220f5fba6525523c9efd5d26167f7923b7caf3",
+        "src/tileops/_kernels/attention/mla/prefill_varlen_ws.py": "a11fed7b54582f06c12836c57ede473c13354ac5714aaa6a120d37e8057cb42f"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 4857004072,
+      "timeout_seconds": 900
+    },
+    {
+      "workload": "mamba2-2p7b",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "Mamba2FwdOp",
+      "family": "mamba",
+      "id": "mamba2fwd",
+      "op_source": "src/tileops/_ops/mamba/mamba2_fwd.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/mamba/ssd_chunk_coupling.py",
+        "src/tileops/_kernels/mamba/ssd_chunk_cumsum.py",
+        "src/tileops/_kernels/mamba/ssd_chunk_scan.py",
+        "src/tileops/_kernels/mamba/ssd_chunk_state.py",
+        "src/tileops/_kernels/mamba/ssd_state_passing.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/mamba/mamba2_fwd.py": "fda016c4d3101a35dc18a2896af5f973680e6e407c14fceda5190220d4b2f86a",
+        "src/tileops/_kernels/mamba/ssd_chunk_coupling.py": "3c329aebdc8a17fda72ccbf8f274708834e372356e84db7c161676e13820e28e",
+        "src/tileops/_kernels/mamba/ssd_chunk_cumsum.py": "425202866b7e6e7b2194374db958403208f699cbc9e69fa60541bc297b645930",
+        "src/tileops/_kernels/mamba/ssd_chunk_scan.py": "3a0d09ff72817fb0530eaa96e82c083617ef14fedf884d5955a8a35807958656",
+        "src/tileops/_kernels/mamba/ssd_chunk_state.py": "c56c801f826938f62d5a22750d7af2cd83eb19595ba6ead1b9ec2186455a546f",
+        "src/tileops/_kernels/mamba/ssd_state_passing.py": "4de036a0093bd1b36b0f951e9ca262e6e0a3ec248d6a6aba747bec8be62e66e5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "attn-padding-bool",
+      "row_index": 6,
+      "dtype_case": {
+        "T": "bool"
+      },
+      "op": "MaskedFillFwdOp",
+      "family": "elementwise",
+      "id": "maskedfillfwd",
+      "op_source": "src/tileops/_ops/elementwise/masked_fill.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/masked_fill.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/masked_fill.py": "f916c2e6d32d873f1f841734495735148c79a8bcc532e26b13693a54e45beb74",
+        "src/tileops/_kernels/elementwise/masked_fill.py": "e87c8a34c1d4c6e07bb11e18a40ecec88eb683d0f4ddcba4bb0fae071fc693c7"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3.6-35b-a3b-image",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MaskedScatterFwdOp",
+      "family": "indexing",
+      "id": "maskedscatterfwd",
+      "op_source": "src/tileops/_ops/indexing/masked_scatter.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/indexing/masked_scatter.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/indexing/masked_scatter.py": "e683c0257adff833d32aa64680d13a2f582ef963e8e32dc5635dab10b167b05d",
+        "src/tileops/_kernels/indexing/masked_scatter.py": "3f189421b66a0523eb9e369ac99282256778024d809ec38e87c69dfc16330529"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "textcnn-global",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaxPool1dFwdOp",
+      "family": "pool",
+      "id": "maxpool1dfwd",
+      "op_source": "src/tileops/_ops/pool/max_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/max_pool1d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/max_pool.py": "8d0b53850e4a405e90989ab5074750110ee8be91b9830b453bbe23202980866e",
+        "src/tileops/_kernels/pool/max_pool1d.py": "7e7780d47234d1d01a74056b17076a8228c1aad4bf4ab77df6120c95df0c8906"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "textcnn-global",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaxPool1dIndicesFwdOp",
+      "family": "pool",
+      "id": "maxpool1dindicesfwd",
+      "op_source": "src/tileops/_ops/pool/max_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/max_pool1d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/max_pool.py": "8d0b53850e4a405e90989ab5074750110ee8be91b9830b453bbe23202980866e",
+        "src/tileops/_kernels/pool/max_pool1d.py": "7e7780d47234d1d01a74056b17076a8228c1aad4bf4ab77df6120c95df0c8906"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "alexnet-ceil",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaxPool2dFwdOp",
+      "family": "pool",
+      "id": "maxpool2dfwd",
+      "op_source": "src/tileops/_ops/pool/max_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/max_pool2d.py",
+        "src/tileops/_kernels/pool/max_pool2d_register.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/max_pool.py": "8d0b53850e4a405e90989ab5074750110ee8be91b9830b453bbe23202980866e",
+        "src/tileops/_kernels/pool/max_pool2d.py": "77a309c65e673a4c92807081c41b7a7388a84c5963da2013b89088a9cd87efe5",
+        "src/tileops/_kernels/pool/max_pool2d_register.py": "695d711c6427a9745003d1dff7de773dfc40ccd20da59c0d714aa87c8ae9720e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "alexnet-ceil",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaxPool2dIndicesFwdOp",
+      "family": "pool",
+      "id": "maxpool2dindicesfwd",
+      "op_source": "src/tileops/_ops/pool/max_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/max_pool2d.py",
+        "src/tileops/_kernels/pool/max_pool2d_register.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/max_pool.py": "8d0b53850e4a405e90989ab5074750110ee8be91b9830b453bbe23202980866e",
+        "src/tileops/_kernels/pool/max_pool2d.py": "77a309c65e673a4c92807081c41b7a7388a84c5963da2013b89088a9cd87efe5",
+        "src/tileops/_kernels/pool/max_pool2d_register.py": "695d711c6427a9745003d1dff7de773dfc40ccd20da59c0d714aa87c8ae9720e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "c3d-pool2",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaxPool3dFwdOp",
+      "family": "pool",
+      "id": "maxpool3dfwd",
+      "op_source": "src/tileops/_ops/pool/max_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/max_pool3d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/max_pool.py": "8d0b53850e4a405e90989ab5074750110ee8be91b9830b453bbe23202980866e",
+        "src/tileops/_kernels/pool/max_pool3d.py": "49b26ad4d9b28cab4c850532b05a85eacf2f5af19ac4cb1e155b16fea38b33f5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "c3d-pool2",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaxPool3dIndicesFwdOp",
+      "family": "pool",
+      "id": "maxpool3dindicesfwd",
+      "op_source": "src/tileops/_ops/pool/max_pool.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/max_pool3d.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/max_pool.py": "8d0b53850e4a405e90989ab5074750110ee8be91b9830b453bbe23202980866e",
+        "src/tileops/_kernels/pool/max_pool3d.py": "49b26ad4d9b28cab4c850532b05a85eacf2f5af19ac4cb1e155b16fea38b33f5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MaximumFwdOp",
+      "family": "elementwise",
+      "id": "maximumfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MeanFwdOp",
+      "family": "reduction",
+      "id": "meanfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-tail",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MeanPoolingFwdOp",
+      "family": "pool",
+      "id": "meanpoolingfwd",
+      "op_source": "src/tileops/_ops/pool/mean_pooling.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/pool/mean_pooling.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/pool/mean_pooling.py": "57e3ff597181b0f456ecad41e349449c2fe0592a2d20443fa50760397c9bea7b",
+        "src/tileops/_kernels/pool/mean_pooling.py": "afc2cd153e68b555de5aca21856a97fc23b4a6d794ae0c7dc41171c5491972a0"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3-235b-dcp",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MergeAttentionStatesFwdOp",
+      "family": "attention",
+      "id": "mergeattentionstatesfwd",
+      "op_source": "src/tileops/_ops/attention/merge_states.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/merge_states.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/merge_states.py": "9a8b6d989277c13959edd948aa58f64c8682f32470592282649e3d2b5bd924b1",
+        "src/tileops/_kernels/attention/merge_states.py": "317c3c9d4e85f5f4d65f4ecf8b86aca0cc6800b1d5a6e37217f7574d2a9a9e3f"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-b1",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "MinPMaskFwdOp",
+      "family": "sampling",
+      "id": "minpmaskfwd",
+      "op_source": "src/tileops/_ops/sampling/min_p_mask.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sampling/min_p_mask.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sampling/min_p_mask.py": "8a8cd4833ea10864daa604d0e33ab14c27d0f7ae5b688b2bd7f9806b7fd7853f",
+        "src/tileops/_kernels/sampling/min_p_mask.py": "57f28898a1ec119ec28e8161dfa6c70d963cf2e667e48dad2b719a28ec5dfa45"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MinimumFwdOp",
+      "family": "elementwise",
+      "id": "minimumfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "yolo-p4",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MishFwdOp",
+      "family": "elementwise",
+      "id": "mishfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3-235b-dec-b64-down",
+      "row_index": 7,
+      "dtype_case": {},
+      "op": "MoEGroupedGEMMFP8FwdOp",
+      "family": "moe",
+      "id": "moegroupedgemmfp8fwd",
+      "op_source": "src/tileops/_ops/moe/moe_grouped_gemm_fp8.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/moe_grouped_gemm_fp8.py",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_fp8_decode.py",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_fp8_mma.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/moe_grouped_gemm_fp8.py": "b931cd2e3f172803d24c2db5921c1a8e2bda19cc82eb3ba3187610a1e4d455f6",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_fp8.py": "34d9b57fd0fe640b81b47ea65fc9a88f713ea100285d33b1c8e84a5064a5fee4",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_fp8_decode.py": "f9c8e9c1c226ccfd75c6dd3465a78ac330fccacb8372814a5240250926eaa981",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_fp8_mma.py": "3ce87f8c4bc5264c6cc6704b621f2b5d2e78573da34239f18135c021268e16e8"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3-30b-ep8-decode",
+      "row_index": 8,
+      "dtype_case": {
+        "D": "bfloat16"
+      },
+      "op": "MoEGroupedGEMMFwdOp",
+      "family": "moe",
+      "id": "moegroupedgemmfwd",
+      "op_source": "src/tileops/_ops/moe/staged.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/moe_grouped_gemm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/staged.py": "4cab8e29856bad7d022d8fefa0d4138885f29826b7ca0b7ae4eb973b9ae889e2",
+        "src/tileops/_kernels/moe/moe_grouped_gemm.py": "e610c42ca4d24c47ebe2ca6e88b45398211909cc5355090739aaf28e92ab973b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-dec-b64-down",
+      "row_index": 1,
+      "dtype_case": {
+        "S": "float8_e8m0fnu"
+      },
+      "op": "MoEGroupedGEMMMXFP4FwdOp",
+      "family": "moe",
+      "id": "moegroupedgemmmxfp4fwd",
+      "op_source": "src/tileops/_ops/moe/moe_grouped_gemm_mxfp4.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/moe_grouped_gemm_mxfp4.py",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_mxfp4_decode.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/moe_grouped_gemm_mxfp4.py": "1587387f945c83180737432dc81b4b3b90c97c060c4221f2759aaa454f92554e",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_mxfp4.py": "c4aef33ab38b1f7209916288f5f3e7397eb007ddb147711d5de8ad3f73e3efc1",
+        "src/tileops/_kernels/moe/moe_grouped_gemm_mxfp4_decode.py": "4562e667fe3486b098face45531d93a7e8c2897f1cf65851588771454afe351e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3-235b-t1",
+      "row_index": 8,
+      "dtype_case": {},
+      "op": "MoEPermuteAlignFwdOp",
+      "family": "moe",
+      "id": "moepermutealignfwd",
+      "op_source": "src/tileops/_ops/moe/permute_align.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/permute_align.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/permute_align.py": "5b3de1e3e0da63199431432444e4198ff544a64295b4b24605c22a977f1cacff",
+        "src/tileops/_kernels/moe/permute_align.py": "610431e2801e1f3425895ac512a904ef0044cb946101c5b9586aa0cf86e53037"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-t32",
+      "row_index": 0,
+      "dtype_case": {
+        "D": "float16"
+      },
+      "op": "MoEPostPermuteFwdOp",
+      "family": "moe",
+      "id": "moepostpermutefwd",
+      "op_source": "src/tileops/_ops/moe/staged.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/unpermute.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/staged.py": "4cab8e29856bad7d022d8fefa0d4138885f29826b7ca0b7ae4eb973b9ae889e2",
+        "src/tileops/_kernels/moe/unpermute.py": "aab5bbfa2add6d4a3d28673ca1afb2c6626c40747e3e929f1e8076c35ff022a5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-t32",
+      "row_index": 0,
+      "dtype_case": {
+        "D": "float16"
+      },
+      "op": "MoEPrePermuteFwdOp",
+      "family": "moe",
+      "id": "moeprepermutefwd",
+      "op_source": "src/tileops/_ops/moe/staged.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/permute_contiguous.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/staged.py": "4cab8e29856bad7d022d8fefa0d4138885f29826b7ca0b7ae4eb973b9ae889e2",
+        "src/tileops/_kernels/moe/permute_contiguous.py": "87ee9c10071d39480b13f1c55859804a75def1fb3ab7c698661a080fce0a2776"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-t32",
+      "row_index": 0,
+      "dtype_case": {
+        "D": "float16"
+      },
+      "op": "MoEPrePermuteWithScalesFwdOp",
+      "family": "moe",
+      "id": "moeprepermutewithscalesfwd",
+      "op_source": "src/tileops/_ops/moe/staged.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/permute_contiguous.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/staged.py": "4cab8e29856bad7d022d8fefa0d4138885f29826b7ca0b7ae4eb973b9ae889e2",
+        "src/tileops/_kernels/moe/permute_contiguous.py": "87ee9c10071d39480b13f1c55859804a75def1fb3ab7c698661a080fce0a2776"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-2048-s2",
+      "row_index": 1,
+      "dtype_case": {},
+      "op": "MoEResidualMergeFwdOp",
+      "family": "sequence_modeling",
+      "id": "moeresidualmergefwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/gated_decode.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/gated_decode.py": "b95cdb05baf5552e5836eb1a5f94c36ba127402ffb5abe2cec8a14662a2df917",
+        "src/tileops/_kernels/sequence_modeling/gated_decode.py": "d8926dc8194db329fac8da8a2aa8dd7b3904397b475ce0a25c43f5283bba137c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "MulFwdOp",
+      "family": "elementwise",
+      "id": "mulfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen3.8-flash-decode",
+      "row_index": 2,
+      "dtype_case": {},
+      "op": "NGramHashFwdOp",
+      "family": "sequence_modeling",
+      "id": "ngramhashfwd",
+      "op_source": "src/tileops/_ops/sequence_modeling/ngram_hash.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sequence_modeling/ngram_hash.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sequence_modeling/ngram_hash.py": "25ac3dff22258be9055287531e9f403d6b9291192d0827d1e133672081c49cbe",
+        "src/tileops/_kernels/sequence_modeling/ngram_hash.py": "73574d085c6fdea8f3831aa84cf9c21f903a7d1d4fef2ff66f5ddddc8d5c86f0"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "prefill-ragged",
+      "row_index": 2,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "NSACompressedVarlenFwdOp",
+      "family": "attention",
+      "id": "nsacompressedvarlenfwd",
+      "op_source": "src/tileops/_ops/attention/nsa.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/nsa/compressed_varlen.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/nsa.py": "115bc06032d54e196eee846c7d2c8480dee483fed3e322f92bb983e86aeae953",
+        "src/tileops/_kernels/attention/nsa/compressed_varlen.py": "df7828812f4ada80f9bbab08a672d67dc92297cfbfbc1ba41f4c6e5503fd9713"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "prefill-4x1k",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "NSATopKVarlenFwdOp",
+      "family": "attention",
+      "id": "nsatopkvarlenfwd",
+      "op_source": "src/tileops/_ops/attention/nsa.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/nsa/topk_varlen.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/nsa.py": "115bc06032d54e196eee846c7d2c8480dee483fed3e322f92bb983e86aeae953",
+        "src/tileops/_kernels/attention/nsa/topk_varlen.py": "872f6eccde8b7249d6eb2d01920cf0d7acbca0859ba0a3246b5af3dfd78fd362"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "prefill-ragged",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "NSAVarlenFwdOp",
+      "family": "attention",
+      "id": "nsavarlenfwd",
+      "op_source": "src/tileops/_ops/attention/nsa.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/nsa/varlen.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/nsa.py": "115bc06032d54e196eee846c7d2c8480dee483fed3e322f92bb983e86aeae953",
+        "src/tileops/_kernels/attention/nsa/varlen.py": "0d751cf561cc14783dfb231b5d3fd0ae943bcf05d41aba0a77bb31a9960ed805"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "NanToNumFwdOp",
+      "family": "elementwise",
+      "id": "nantonumfwd",
+      "op_source": "src/tileops/_ops/elementwise/nan_to_num.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/nan_to_num.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/nan_to_num.py": "9ad3be47f194f9c88f68127a63fe12d4ba79b2b44cba35116d4187b4c32507b5",
+        "src/tileops/_kernels/elementwise/nan_to_num.py": "56a2c5931af692fee6251911d6d39896f685f14e450ce8c01f9f072655f5e3ab"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "NeFwdOp",
+      "family": "elementwise",
+      "id": "nefwd",
+      "op_source": "src/tileops/_ops/elementwise/comparison.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/comparison.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/comparison.py": "4280503b8e38d54c26f7002cc717f91d805469e50f2070cf5b43b01ea8e418f8",
+        "src/tileops/_kernels/elementwise/comparison.py": "2fa40ebed73d97467cd01f00624e22a518bc49c5fd36fc59ecb3eb26986fa502"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "NegFwdOp",
+      "family": "elementwise",
+      "id": "negfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "cnn-feat-deep",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "PReLUFwdOp",
+      "family": "elementwise",
+      "id": "prelufwd",
+      "op_source": "src/tileops/_ops/elementwise/prelu.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/prelu.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/prelu.py": "e71ee3642d924ec94756044ce2f3294c14050ce8a0b0e8837376f4464d286472",
+        "src/tileops/_kernels/elementwise/prelu.py": "454ad85912cdb2786f63a0c767bcb67d32ed4a69a54a0fa657bac4715f61ac8b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mla-small",
+      "row_index": 3,
+      "dtype_case": {
+        "KV": "float16"
+      },
+      "op": "PagedKVCacheGatherFwdOp",
+      "family": "attention",
+      "id": "pagedkvcachegatherfwd",
+      "op_source": "src/tileops/_ops/attention/paged_cache_gather.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/paged_cache_gather.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/paged_cache_gather.py": "4238e3275d564cad2596f440c1abfac7fc2f0a164a95c1814c061b7cc150aa59",
+        "src/tileops/_kernels/attention/paged_cache_gather.py": "7a479cf13955190b81fd3378307d9350919c7b917e5c433b8fa34694319c89f2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "odd-tokens-and-page",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "float16",
+        "KV": "float16"
+      },
+      "op": "PagedKVCacheWriteFwdOp",
+      "family": "attention",
+      "id": "pagedkvcachewritefwd",
+      "op_source": "src/tileops/_ops/attention/paged_cache_write.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/paged_cache_write.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/paged_cache_write.py": "14e36805bcebf0fe105af9e5d37b743936f9ea0ed03e0ff7f3ec974e0c233293",
+        "src/tileops/_kernels/attention/paged_cache_write.py": "485da5fccf03c769eadb765902240055c11b43a6d9c0cf2809ee9e2543335fd4"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "PowFwdOp",
+      "family": "elementwise",
+      "id": "powfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "ProdFwdOp",
+      "family": "reduction",
+      "id": "prodfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "RMSNormFwdOp",
+      "family": "norm",
+      "id": "rms-bf16",
+      "op_source": "src/tileops/_ops/norm/rms_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/rms_norm.py",
+        "src/tileops/_kernels/norm/rms_norm_grouped.py",
+        "src/tileops/_kernels/norm/rms_norm_on_chip.py",
+        "src/tileops/_kernels/norm/rms_norm_staged.py",
+        "src/tileops/_kernels/norm/rms_norm_streaming.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/rms_norm.py": "36834b0df19df03c32dccc3c56b00d87b4270acdfd621fe31ba34d7ecfc3bc3d",
+        "src/tileops/_kernels/norm/rms_norm.py": "e96b3b2f4cb9ad9ee385951e171a7717eef10edd2a6958df500d0d7ff196406a",
+        "src/tileops/_kernels/norm/rms_norm_grouped.py": "33a69dadf74cccd6a85c6f19fb2324b814f086828d314b93dd199e3ecee1282c",
+        "src/tileops/_kernels/norm/rms_norm_on_chip.py": "33a735f802c9c9c4b2f2f97bae86b8cc729bf6fd59aea383ac300c4e3644d4f6",
+        "src/tileops/_kernels/norm/rms_norm_staged.py": "be228684a2d092e8114c35f6fd48b6abb4fa5a47d222615f943f806ca2370bbf",
+        "src/tileops/_kernels/norm/rms_norm_streaming.py": "5b206fa9d93ca68b6c890ad16917a46ffddc2d4c3cf7e849bd221b959ba44498"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "rms-bf16"
+    },
+    {
+      "workload": "qwen3.6-35b-a3b-decode",
+      "row_index": 4,
+      "dtype_case": {
+        "T": "bfloat16",
+        "W": "bfloat16",
+        "Z": "bfloat16"
+      },
+      "op": "RMSNormGatedFwdOp",
+      "family": "norm",
+      "id": "rmsnormgatedfwd",
+      "op_source": "src/tileops/_ops/norm/rms_norm_gated.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/norm/rms_norm_gated.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/norm/rms_norm_gated.py": "37b39c329cf5d0ca70bddb79857a2e84d20babeab3098ccbd4fb4e5fbb91faef",
+        "src/tileops/_kernels/norm/rms_norm_gated.py": "e4f85a207e6b123abbc5f3377363831cc1681ba40e86880e1cb065844532ee0a"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "hidden-state-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "ReLUFwdOp",
+      "family": "elementwise",
+      "id": "relufwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "decode-512",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "ReLUIndexScoresFwdOp",
+      "family": "attention",
+      "id": "reluindexscoresfwd",
+      "op_source": "src/tileops/_ops/attention/relu_index_scores.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/relu_index_scores.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/relu_index_scores.py": "052b75d0bbef4f40b17998af0642eaf9fe43d30aedf16e20168c0dfc79788f1b",
+        "src/tileops/_kernels/attention/relu_index_scores.py": "0ff0f7cf1e9974a9c004f2c972b9da72c34ad58254dc334fd58ef93cf680d067"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "ReciprocalFwdOp",
+      "family": "elementwise",
+      "id": "reciprocalfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "RemainderFwdOp",
+      "family": "elementwise",
+      "id": "remainderfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "dsv4-flash-kv-tail",
+      "row_index": 7,
+      "dtype_case": {
+        "T": "bfloat16",
+        "C": "float32",
+        "Cs": "float32"
+      },
+      "op": "RoPECosSinFwdOp",
+      "family": "rope",
+      "id": "ropecossinfwd",
+      "op_source": "src/tileops/_ops/rope.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/rope_cos_sin.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/rope.py": "4213e7724823dbbddb63c69a02e0c8f410b6b987c00482227805d4c8c73350bd",
+        "src/tileops/_kernels/rope_cos_sin.py": "e271ac3388097787ad84aec852cb102e9ad8c3cc9bcc7392e0f955da984e82ee"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "gptj-6b-decode-b32",
+      "row_index": 6,
+      "dtype_case": {
+        "T": "float16",
+        "I": "int64"
+      },
+      "op": "RoPEFwdOp",
+      "family": "rope",
+      "id": "ropefwd",
+      "op_source": "src/tileops/_ops/rope.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/rope_positions.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/rope.py": "4213e7724823dbbddb63c69a02e0c8f410b6b987c00482227805d4c8c73350bd",
+        "src/tileops/_kernels/rope_positions.py": "829c0113817912e8cf9cef72e3f585a49929ca538f4f118288a882776d73880b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama3.1-8b-decode-b64",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16",
+        "I": "int64"
+      },
+      "op": "RoPELlama31FwdOp",
+      "family": "rope",
+      "id": "ropellama31fwd",
+      "op_source": "src/tileops/_ops/rope.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/rope_positions.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/rope.py": "4213e7724823dbbddb63c69a02e0c8f410b6b987c00482227805d4c8c73350bd",
+        "src/tileops/_kernels/rope_positions.py": "829c0113817912e8cf9cef72e3f585a49929ca538f4f118288a882776d73880b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "RoundFwdOp",
+      "family": "elementwise",
+      "id": "roundfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "RsqrtFwdOp",
+      "family": "elementwise",
+      "id": "rsqrtfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "snn-fc",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SELUFwdOp",
+      "family": "elementwise",
+      "id": "selufwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mamba2-1p3b",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SSDRecurrentFwdOp",
+      "family": "mamba",
+      "id": "ssdrecurrentfwd",
+      "op_source": "src/tileops/_ops/mamba/ssd_recurrent.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/mamba/ssd_recurrent.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/mamba/ssd_recurrent.py": "691daa394960c0229a87d73fc04005a3e755fef548d77a25953e7834787ad088",
+        "src/tileops/_kernels/mamba/ssd_recurrent.py": "c7a4581ed731fc26cbb53afeabf2159e694524f1dd494a18887573ed833407ae"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-b1",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "SamplingFromProbsFwdOp",
+      "family": "sampling",
+      "id": "samplingfromprobsfwd",
+      "op_source": "src/tileops/_ops/sampling/sampling_from_probs.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sampling/sampling_from_probs.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sampling/sampling_from_probs.py": "490b1e1b656f99511338431c6b70e6401114e456fd5c510af0428fbaaf836612",
+        "src/tileops/_kernels/sampling/sampling_from_probs.py": "ee31ff35fe9a144771ffdd483ebfc84aec2af6c1357bdad3b290ed07d1e877af"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "mamba-2.8b-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "SelectiveScanFwdOp",
+      "family": "mamba",
+      "id": "selectivescanfwd",
+      "op_source": "src/tileops/_ops/mamba/selective_scan.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/mamba/selective_scan.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/mamba/selective_scan.py": "aefba5dec1079f41a9b275cdb940840628b81b241de5a9a926fb45fbbacc4c81",
+        "src/tileops/_kernels/mamba/selective_scan.py": "a86a30e348a93c4b0800ca1b434a86535e3203cb1ebeae1575db7850173eb17c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "glm45-t32",
+      "row_index": 4,
+      "dtype_case": {
+        "D": "bfloat16"
+      },
+      "op": "SharedExpertMLPFwdOp",
+      "family": "moe",
+      "id": "sharedexpertmlpfwd",
+      "op_source": "src/tileops/_ops/moe/shared_expert_mlp.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/moe/shared_expert_mlp.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/moe/shared_expert_mlp.py": "198dab5fd1c8e74afe0e9841ba16ea0e6789d7da862cb7a1273b67cd78e1de92",
+        "src/tileops/_kernels/moe/shared_expert_mlp.py": "f06ee49724e62164088c94b4eca57a2710989e1579b762f7eadf53dde5857ee2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-ffn-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "SiLUAndMulFwdOp",
+      "family": "elementwise",
+      "id": "siluandmulfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-ffn-decode",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "SiLUFwdOp",
+      "family": "elementwise",
+      "id": "silufwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SigmoidFwdOp",
+      "family": "elementwise",
+      "id": "sigmoidfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SignFwdOp",
+      "family": "elementwise",
+      "id": "signfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SinFwdOp",
+      "family": "elementwise",
+      "id": "sinfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "transformer-2k-4k",
+      "row_index": 0,
+      "dtype_case": {},
+      "op": "SinusoidalFwdOp",
+      "family": "elementwise",
+      "id": "sinusoidalfwd",
+      "op_source": "src/tileops/_ops/elementwise/sinusoidal.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/sinusoidal.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/sinusoidal.py": "3f9ddf2e4afa0d0b98119b167cad05e72bd3bae8d0d747e59c9fc308ffaad979",
+        "src/tileops/_kernels/elementwise/sinusoidal.py": "900a497aac6437f8b55ddb291c2e0c357082f6ee7292fd57847bc716ece40c0e"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ragged-k-decode",
+      "row_index": 5,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "SmoothQuantFwdOp",
+      "family": "quantization",
+      "id": "smoothquantfwd",
+      "op_source": "src/tileops/_ops/quantization/smooth_quant.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/quantization/int8_quant_per_channel.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/quantization/smooth_quant.py": "5c928a8385a566a657a81fd92ade2700edf308e830f5ea446a0b2bfdd64fac7a",
+        "src/tileops/_kernels/quantization/int8_quant_per_channel.py": "e27fb6f8a11d5f631f5d6c604c9b9ccf0cb2044ffcca0272f8c7f9e1457432b1"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "attn-weights-4k",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float32"
+      },
+      "op": "SoftmaxFwdOp",
+      "family": "reduction",
+      "id": "softmax-4k-fp32",
+      "op_source": "src/tileops/_ops/reduction/softmax.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/softmax.py",
+        "src/tileops/_kernels/reduction/softmax_on_chip.py",
+        "src/tileops/_kernels/reduction/softmax_warp_rows.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/softmax.py": "028beecd99550aba3ea19a08d87df660771a31545c52f5eaf829ff62b33a13a4",
+        "src/tileops/_kernels/reduction/softmax.py": "eead1e2eca4a47cfecaa41716259d023eec9803536a0fbb2369f10be68755048",
+        "src/tileops/_kernels/reduction/softmax_on_chip.py": "cf580d62007e427aa1f7fe172a5bf4feaf8e4dc836e832378e6b9380fb5dc649",
+        "src/tileops/_kernels/reduction/softmax_warp_rows.py": "2002fcf4466de2884246562c5abcc31e32264c0a1d729ed71cea0027fa066894"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "softmax-4k-fp32"
+    },
+    {
+      "workload": "mlp-hidden",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SoftplusFwdOp",
+      "family": "elementwise",
+      "id": "softplusfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SqrtFwdOp",
+      "family": "elementwise",
+      "id": "sqrtfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "StdFwdOp",
+      "family": "reduction",
+      "id": "stdfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "linear-bias",
+      "row_index": 3,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "SubFwdOp",
+      "family": "elementwise",
+      "id": "subfwd",
+      "op_source": "src/tileops/_ops/elementwise/arithmetic.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/arithmetic.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/arithmetic.py": "4c5316144889caa5ab1aa0bdbe27436a57da8fb7a5006e04d230cbb966e21525",
+        "src/tileops/_kernels/elementwise/arithmetic.py": "8bca022de2dd2e8a85cf034a2260726a6d0d7e66e21edbfd6bc69e2fa60312ef"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "SumFwdOp",
+      "family": "reduction",
+      "id": "sum-long-bf16",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240,
+      "reviewed_case": "sum-long-bf16"
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "TanhFwdOp",
+      "family": "elementwise",
+      "id": "tanhfwd",
+      "op_source": "src/tileops/_ops/elementwise/activations.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/activations.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/activations.py": "e9ae0063d3977829fe079ace7e5194511f0feed84cf8557ea6813170af655e60",
+        "src/tileops/_kernels/elementwise/activations.py": "be4b9c4d4510ced49da4cbf0f34902bde2d93647197107efaaf4c8572ca6b22c"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-b1",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "TopKMaskFwdOp",
+      "family": "sampling",
+      "id": "topkmaskfwd",
+      "op_source": "src/tileops/_ops/sampling/top_k_mask.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sampling/top_k_mask.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sampling/top_k_mask.py": "d2ebd8db0f1993a81c10efcd669e67e02cce5939ed0bdb2a2e04ba0249181361",
+        "src/tileops/_kernels/sampling/top_k_mask.py": "eb64f12e6064634d0c9cc0c79401cbfb19c5dbeb716e330b40906c0d3646f196"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "ds-v32-topk-decode-b1",
+      "row_index": 2,
+      "dtype_case": {},
+      "op": "TopKSelectFwdOp",
+      "family": "attention",
+      "id": "topkselectfwd",
+      "op_source": "src/tileops/_ops/attention/topk_select.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/attention/topk_select.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/attention/topk_select.py": "f5b692746ac5cb8599e1c0e7e31b9d4abe89b91570844daa723e205ef4f11ec7",
+        "src/tileops/_kernels/attention/topk_select.py": "e8f2b77c2eaa8c36727ee4c95d79356413827ef169f4ecdd8f057b6d4c84a7dc"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-b1",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "TopKTopPMaskFwdOp",
+      "family": "sampling",
+      "id": "topktoppmaskfwd",
+      "op_source": "src/tileops/_ops/sampling/top_k_top_p_mask.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sampling/top_k_top_p_mask.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sampling/top_k_top_p_mask.py": "2dcbb90e4e41557b054e10544804b0318ab231eb7904e6e5c8548ea0fca800a7",
+        "src/tileops/_kernels/sampling/top_k_top_p_mask.py": "e41aa24f3395bdeeafe9d2f7e1142d1f99ab63c186a0a2cf2f2e17182bb37354"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "llama-8b-b1",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "TopPMaskFwdOp",
+      "family": "sampling",
+      "id": "toppmaskfwd",
+      "op_source": "src/tileops/_ops/sampling/top_p_mask.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/sampling/top_p_mask.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/sampling/top_p_mask.py": "04d762744c24f31aa7dbda782a6633efd018b5a0d46363bec39a0960aa327329",
+        "src/tileops/_kernels/sampling/top_p_mask.py": "63ab59a7b43ca63388d796571f81f9dac56fba97837b67e8cddadc0995f79de2"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "TruncFwdOp",
+      "family": "elementwise",
+      "id": "truncfwd",
+      "op_source": "src/tileops/_ops/elementwise/math_unary.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/math_unary.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/math_unary.py": "4f552de0a6427c4f7e7ee525cadd3ecb676ae9c36aedc9c2b70c30f3d6d77b80",
+        "src/tileops/_kernels/elementwise/math_unary.py": "e4aa2abecc29794eb65cbdbabc96c15e70575e1c42ee06479d9bfbf8119409d5"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "VarFwdOp",
+      "family": "reduction",
+      "id": "varfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "VarMeanFwdOp",
+      "family": "reduction",
+      "id": "varmeanfwd",
+      "op_source": "src/tileops/_ops/reduction/reduce.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/reduce.py": "5688ff822d3c209eb20ce35c9c478759ae4b0a9751b73364c60d119dc225056c",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "l1-long-seq",
+      "row_index": 1,
+      "dtype_case": {
+        "T": "bfloat16"
+      },
+      "op": "VectorNormFwdOp",
+      "family": "reduction",
+      "id": "vectornormfwd",
+      "op_source": "src/tileops/_ops/reduction/vector_norm.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/reduction/reduce.py",
+        "src/tileops/_kernels/reduction/vector_norm.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/reduction/vector_norm.py": "7a2429f09458ba5e4a8720536e339d0536078b4814fea7393e9f683846ad670d",
+        "src/tileops/_kernels/reduction/reduce.py": "fb01cf6c857d18803d7a99f0fcbba51deda47c310e0fdea3e52cfa2156e4d658",
+        "src/tileops/_kernels/reduction/vector_norm.py": "d5451e256b00551d68cb9031600ed8d6a1ab3e97303aa197d9e9a2f59d12ec2f"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "16M",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "float16"
+      },
+      "op": "WhereFwdOp",
+      "family": "elementwise",
+      "id": "wherefwd",
+      "op_source": "src/tileops/_ops/elementwise/where.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/elementwise/where.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/elementwise/where.py": "87b7b71d22e82f9163844a503eec991139f9c56e0d974f5b53112165939cf7fb",
+        "src/tileops/_kernels/elementwise/where.py": "6cc8683478b94316a47855af1d7a03f4a0c6ba39f4921770fa987817331cec69"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    },
+    {
+      "workload": "qwen2.5-7b-decode-b64",
+      "row_index": 0,
+      "dtype_case": {
+        "T": "bfloat16",
+        "I": "int64"
+      },
+      "op": "YaRNFwdOp",
+      "family": "rope",
+      "id": "yarnfwd",
+      "op_source": "src/tileops/_ops/rope.py",
+      "kernel_sources": [
+        "src/tileops/_kernels/rope_positions.py"
+      ],
+      "source_sha256": {
+        "src/tileops/_ops/rope.py": "4213e7724823dbbddb63c69a02e0c8f410b6b987c00482227805d4c8c73350bd",
+        "src/tileops/_kernels/rope_positions.py": "829c0113817912e8cf9cef72e3f585a49929ca538f4f118288a882776d73880b"
+      },
+      "input_device": "cpu",
+      "input_budget_bytes": 536870912,
+      "timeout_seconds": 240
+    }
+  ]
+}

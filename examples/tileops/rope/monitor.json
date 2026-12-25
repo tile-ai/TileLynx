@@ -1,0 +1,6 @@
+{
+  "schema": "tileops-observation-intent-v1",
+  "source": "src/tileops/kernels/rope.py",
+  "points": [],
+  "note": "capture.py observes input x in CTA [1, 0, 0] before the first T.Parallel loop."
+}

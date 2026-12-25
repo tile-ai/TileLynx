@@ -1,0 +1,35 @@
+{
+  "schema": 3,
+  "source": "layouts.py",
+  "points": [
+    {
+      "id": "shared",
+      "line": 24,
+      "when": "before",
+      "mode": "access",
+      "buffer": "shared",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "thread": 0
+    },
+    {
+      "id": "fragment",
+      "line": 25,
+      "when": "before",
+      "buffer": "frag",
+      "block": [
+        0,
+        0,
+        0
+      ],
+      "loops": [],
+      "collective": {
+        "ready": true
+      }
+    }
+  ]
+}
